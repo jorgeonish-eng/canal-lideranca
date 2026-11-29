@@ -1974,7 +1974,7 @@ function itemAgenda(a){
 
 /* ----- Importação da agenda e vínculo de contas (liderança) ----- */
 function hdrKey(c){return norm(c).replace(/[^a-z0-9]+/g," ").trim();}
-var AG_COLS=[["dia",/^dia/],["hora",/^horario|^hora/],["formato",/^formato|^modalidade/],["tipo",/^tipo/],["trt",/^trt/],["vara",/forum|vara/],["proc",/processo/],["rec",/^reclamante/],["rda",/^reclamada/],["valor",/^valor/],["link",/^link/],["reuniao",/^id da reuniao/],["senha",/^senha/],["adv",/^advogado|^responsavel/],["atencao",/^ponto de atencao/],["oportunidade",/^oportunidade/],["sugmin",/^minimo sugerido/],["sugmax",/^ate r/],["situacao",/^situacao da projecao/],["cobertura",/^cobertura dos contatos/]];
+var AG_COLS=[["dia",/^dia|^data/],["hora",/^horario|^hora/],["formato",/^formato|^modalidade/],["tipo",/^tipo/],["trt",/^trt/],["vara",/forum|vara/],["proc",/processo/],["rec",/^reclamante/],["rda",/^reclamada/],["partes",/^partes/],["valor",/^valor/],["link",/^link/],["reuniao",/^id da reuniao/],["senha",/^senha/],["adv",/^advogado|^responsavel/],["atencao",/^ponto de atencao/],["oportunidade",/^oportunidade/],["sugmin",/^minimo sugerido/],["sugmax",/^ate r/],["situacao",/^situacao da projecao/],["cobertura",/^cobertura dos contatos/]];
 function parseDia(v){
   if(typeof v==="number"&&isFinite(v)){var d=XLSX.SSF.parse_date_code(v);return d?d.y+"-"+pad(d.m)+"-"+pad(d.d):"";}
   var t=String(v||"").trim(),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return m[1]+"-"+m[2]+"-"+m[3];
@@ -1990,8 +1990,20 @@ function parseValor(v){
   if(t.indexOf(",")>=0)t=t.replace(/\./g,"").replace(",",".");
   var n=parseFloat(t);return isFinite(n)?n:null;
 }
+/* CSV chega como texto já decodificado: assim os acentos não se perdem e as datas
+   em dd/mm/aaaa não viram mês/dia. Planilhas (.xlsx, .xlsm, .ods) chegam como bytes. */
+function textoDePlanilha(ab){
+  var u=new Uint8Array(ab);
+  if(u.length>2&&u[0]===0xEF&&u[1]===0xBB&&u[2]===0xBF)u=u.subarray(3);
+  if(typeof TextDecoder!=="undefined"){
+    try{return new TextDecoder("utf-8",{fatal:true}).decode(u);}catch(e){}
+    try{return new TextDecoder("windows-1252").decode(u);}catch(e){}
+  }
+  var out="";for(var i=0;i<u.length;i+=8192)out+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+  return out;
+}
 function lerAgenda(buf){
-  var wb=XLSX.read(buf,{type:"array"});
+  var wb=typeof buf==="string"?XLSX.read(buf,{type:"string",raw:true}):XLSX.read(buf,{type:"array"});
   var ws=wb.Sheets[wb.SheetNames[0]];
   var rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});
   var hi=-1,map={};
@@ -1999,7 +2011,7 @@ function lerAgenda(buf){
     var m={};rows[i].forEach(function(c,j){var k=hdrKey(c);AG_COLS.forEach(function(d){if(m[d[0]]===undefined&&d[1].test(k))m[d[0]]=j;});});
     if(m.dia!==undefined&&m.proc!==undefined){hi=i;map=m;}
   }
-  if(hi<0)throw new Error("Não encontrei o cabeçalho (colunas Dia e Nº do processo). Use a planilha Agenda_semana gerada pela tarefa semanal.");
+  if(hi<0)throw new Error("Não encontrei o cabeçalho da planilha. A primeira aba precisa ter uma coluna de data (Dia ou Data) e uma de processo (Nº do processo ou Processo (CNJ)). Servem a pauta da semana e o arquivo Agenda_semana.");
   var out={},extra={},ign=0,semLink=0,unif=0;
   function cel(r,k){return map[k]===undefined?"":r[map[k]];}
   for(var j=hi+1;j<rows.length;j++){
@@ -2010,13 +2022,19 @@ function lerAgenda(buf){
     var fm=String(cel(r,"formato")||"").trim();
     if(fm.toLowerCase().indexOf("virtual")===0&&!lk)semLink++;
     var nz=function(x){x=String(x||"").trim();return /^n[aã]o (se aplica|informada)/i.test(x)?"":x;};
+    var rec=String(cel(r,"rec")||"").trim(),rda=String(cel(r,"rda")||"").trim();
+    if(!rec&&!rda){
+      var pt=String(cel(r,"partes")||"").trim(),px=/\s+x\s+/i.exec(pt);
+      if(px){rec=pt.slice(0,px.index).trim();rda=pt.slice(px.index+px[0].length).trim();}
+      else rec=pt;
+    }
     extra[dia+"_"+proc]={cob:String(cel(r,"cobertura")||"").trim(),min:parseValor(cel(r,"sugmin")),max:parseValor(cel(r,"sugmax")),sit:String(cel(r,"situacao")||"").trim()};
     out[dia+"_"+proc]={id:dia+"_"+proc,dia:dia,hora:parseHora(cel(r,"hora")),formato:fm,tipo:String(cel(r,"tipo")||"").trim(),trt:cel(r,"trt")===""?null:+cel(r,"trt")||null,
-      vara:String(cel(r,"vara")||"").trim(),processo:proc,reclamante:String(cel(r,"rec")||"").trim(),reclamadas:String(cel(r,"rda")||"").trim(),
+      vara:String(cel(r,"vara")||"").trim(),processo:proc,reclamante:rec,reclamadas:rda,
       valor:parseValor(cel(r,"valor")),link:lk,reuniao:nz(cel(r,"reuniao")),senha:nz(cel(r,"senha")),atencao:String(cel(r,"atencao")||"").trim(),oportunidade:String(cel(r,"oportunidade")||"").trim(),adv:adv,advKey:norm(adv),semana:mondayKey(parseKey(dia)),importadoEm:Date.now()};
   }
   var lista=Object.keys(out).map(function(k){return out[k];});
-  if(lista.length&&!lista.some(function(a){return a.adv;}))throw new Error("A planilha não traz o advogado responsável de nenhuma audiência. Use o arquivo Agenda_semana, que tem a coluna Advogado responsável, e não a planilha Audiências e acordos sozinha.");
+  if(lista.length&&!lista.some(function(a){return a.adv;}))throw new Error("A planilha não traz o advogado responsável de nenhuma audiência. Use a pauta da semana ou o arquivo Agenda_semana, que têm a coluna Advogado responsável, e não a planilha Audiências e acordos sozinha.");
   var cont=lerContatos(wb),acordos=lista.map(function(a){
     var x=extra[a.id]||{};
     return {id:a.id,dia:a.dia,hora:a.hora,formato:a.formato,tipo:a.tipo,vara:a.vara,processo:a.processo,reclamante:a.reclamante,reclamadas:a.reclamadas,valor:a.valor,adv:a.adv,semana:a.semana,
@@ -2051,15 +2069,18 @@ function lerContatos(wb){
 }
 function viewImpAgenda(root){
   var st=h("p",{class:"muted",role:"status"});
-  var fileIn=h("input",{type:"file",id:"ag-file",accept:".xlsx,.xls,.csv",class:"vh"});
+  var fileIn=h("input",{type:"file",id:"ag-file",accept:".xlsx,.xlsm,.xlsb,.xls,.ods,.csv",class:"vh"});
   var bPick=h("button",{class:"btn navy",type:"button",text:"Escolher planilha da agenda"});
   bPick.addEventListener("click",function(){fileIn.click();});
   fileIn.addEventListener("change",function(){
     var f=fileIn.files&&fileIn.files[0];if(!f)return;
     if(typeof XLSX==="undefined"){st.textContent="O leitor de planilhas não carregou. Verifique a internet e recarregue a página.";return;}
+    var ehCsv=/\.(csv|txt)$/i.test(f.name||"")||/csv|text\/plain/i.test(f.type||"");
     var rd=new FileReader();
     rd.onload=function(){
-      var res;try{res=lerAgenda(rd.result);}catch(e){st.textContent=e.message||"Arquivo inválido.";fileIn.value="";return;}
+      var dados=rd.result;
+      if(ehCsv){try{dados=textoDePlanilha(dados);}catch(e){}}
+      var res;try{res=lerAgenda(dados);}catch(e){st.textContent=e.message||"Arquivo inválido.";fileIn.value="";return;}
       if(!res.lista.length){st.textContent="Nenhuma audiência encontrada no arquivo.";fileIn.value="";return;}
       var sems={},porAdv={};res.lista.forEach(function(a){sems[a.semana]=1;porAdv[a.adv||"(sem advogado)"]=(porAdv[a.adv||"(sem advogado)"]||0)+1;});
       var semsL=Object.keys(sems).sort();
