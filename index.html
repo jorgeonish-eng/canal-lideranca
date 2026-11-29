@@ -665,6 +665,7 @@ var FB={
       rows.forEach(function(r){
         var d=Object.assign({},r),o=old[r.id];delete d.id;
         if(o&&o.advAlterado){d.adv=o.adv;d.advKey=o.advKey;d.advAlterado=true;d.advOriginal=o.advOriginal||"";d.transferidoEm=o.transferidoEm||null;d.transferidoPor=o.transferidoPor||"";}
+        if(o&&o.cancelada){d.cancelada=true;d.canceladaEm=o.canceladaEm||null;d.canceladaPor=o.canceladaPor||"";}
         ops.push({ref:col.doc(r.id),data:d});
       });
       var chain=Promise.resolve();
@@ -809,7 +810,11 @@ var Demo=(function(){
     putMetasSem:function(mk,d){mtSemD[mk]=d;notify();return Promise.resolve();},
     importMetas:function(o){mtCfgD=o.cfg;o.docs.forEach(function(d){mtDocsD=mtDocsD.filter(function(y){return y.id!==d.id;});mtDocsD.push(d);});notify();return Promise.resolve(o.docs.length);},
     deleteEquipe:function(email){equipe=equipe.filter(function(x){return x.id!==email;});notify();return Promise.resolve();},
-    importAgenda:function(rows,semanas){agenda=agenda.filter(function(a){return semanas.indexOf(a.semana)<0;}).concat(rows);notify();return Promise.resolve(rows.length);},
+    importAgenda:function(rows,semanas){
+      var antes={};agenda.forEach(function(a){antes[a.id]=a;});
+      rows.forEach(function(r){var o=antes[r.id];if(o&&o.cancelada){r.cancelada=true;r.canceladaEm=o.canceladaEm||null;r.canceladaPor=o.canceladaPor||"";}
+        if(o&&o.advAlterado){r.adv=o.adv;r.advKey=o.advKey;r.advAlterado=true;r.advOriginal=o.advOriginal||"";}});
+      agenda=agenda.filter(function(a){return semanas.indexOf(a.semana)<0;}).concat(rows);notify();return Promise.resolve(rows.length);},
     loadProfile:function(){return Promise.resolve({});},
     saveProfile:function(){return Promise.resolve();},
     saveRead:function(){return Promise.resolve();},
@@ -835,7 +840,7 @@ var PERSONAS={
   lider:{uid:"u-ld",email:CFG.LIDERES[0],nome:"Liderança (exemplo)"},
   acordos:{uid:"u-ac",email:"acordos@exemplo.local",nome:"Gabriela (exemplo)"}
 };
-var S={mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
+var S={agVerCanc:false,mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
   fil:{tipo:"",status:"abertos",urg:"",autor:"",q:""},filMeus:"todos",editId:null,draft:null,cards:{},unsub:null,err:"",
   per:{modo:"semana",ref:dateKey0(),ini:"",fim:""},relBar:null,listBox:null,statsBox:null,chipsBox:null,countBox:null,autorSel:null,autorSig:"",signupNome:"",draftT:null};
 
@@ -1045,7 +1050,6 @@ function tabsDef(){
   if(S.isLider){
     t.push(["painel","Painel",S.pedidos.filter(function(p){return p.status==="novo";}).length]);
     t.push(["agenda","Agenda da equipe",0]);
-    t.push(["acordos","Acordos",0]);
     t.push(["metas","Metas",0]);
     t.push(["relatorio","Relatórios",0]);
     t.push(["novo","Novo pedido",0]);
@@ -1866,8 +1870,10 @@ function renderAgenda(){
     ativos?h("div",{class:"field",style:"align-self:end"},h("button",{class:"btn ghost sm",type:"button",text:"Limpar filtros",onclick:function(){S.agFil={formato:"",advs:[],dia:"",tipo:"",trt:"",ord:"",fuso:""};renderAgenda();}})):null));
   TB.marca((F.dia?1:0)+(F.tipo?1:0)+(F.trt?1:0)+(F.fuso?1:0)+(F.ord?1:0)+(S.isLider&&F.advs&&F.advs.length?1:0));
   box.appendChild(TB.el);
+  var nCanc=daSemana.filter(function(a){return a.cancelada;}).length;
   var lista=daSemana.filter(function(a){
     var v=String(a.formato||"").toLowerCase().indexOf("virtual")===0;
+    if(a.cancelada&&!S.agVerCanc)return false;
     if(F.dia&&a.dia!==F.dia)return false;
     if(F.tipo&&a.tipo!==F.tipo)return false;
     if(F.trt&&String(trtDe(a))!==String(F.trt))return false;
@@ -1886,7 +1892,12 @@ function renderAgenda(){
   });
   var nv=lista.filter(function(a){return String(a.formato||"").toLowerCase().indexOf("virtual")===0;}).length;
   var nf=lista.filter(function(a){return fusoDe(a).dif;}).length;
-  box.appendChild(h("p",{class:"countline",text:lista.length+" audiência(s) · "+(lista.length-nv)+" presencial(is) · "+nv+" virtual(is)"+(nf?" · "+nf+" em fuso diferente de Brasília":"")}));
+  var cl=h("p",{class:"countline",text:lista.length+" audiência(s) · "+(lista.length-nv)+" presencial(is) · "+nv+" virtual(is)"+(nf?" · "+nf+" em fuso diferente de Brasília":"")});
+  if(nCanc&&S.isLider){
+    cl.appendChild(h("span",{text:" · "+nCanc+" cancelada(s) "}));
+    cl.appendChild(h("button",{class:"linkbtn",type:"button",text:S.agVerCanc?"ocultar":"mostrar",onclick:function(){S.agVerCanc=!S.agVerCanc;renderAgenda();}}));
+  }
+  box.appendChild(cl);
   if(!lista.length){box.appendChild(h("p",{text:"Nenhuma audiência com esses filtros."}));return;}
   var hojeK=dateKey0(),dia="",sec=null;
   lista.forEach(function(a){
@@ -1966,8 +1977,12 @@ function itemAgenda(a){
     if(a.senha){l.appendChild(h("span",{class:"k",text:"Senha"}));l.appendChild(h("code",{text:a.senha}));}
     main.appendChild(l);
   }
+  if(a.cancelada)main.appendChild(h("div",{class:"ag-note",style:"--c:var(--text-secondary)"},h("b",{text:"Audiência cancelada"}),
+    "Fora da lista da equipe"+(a.canceladaPor?", cancelada por "+a.canceladaPor:"")+"."));
   if(S.isLider)main.appendChild(h("div",{class:"ag-acoes"},
     h("button",{class:"btn ghost sm",type:"button",text:"Transferir responsável",onclick:function(){transferir(a);}}),
+    a.cancelada?h("button",{class:"btn ghost sm",type:"button",text:"Reativar audiência",onclick:function(){reativarAud(a);}})
+               :h("button",{class:"btn danger sm",type:"button",text:"Cancelar audiência",onclick:function(){cancelarAud(a);}}),
     a.advAlterado?h("span",{class:"ag-meta",text:"Transferida"+(a.advOriginal?" de "+a.advOriginal:"")+(a.transferidoPor?" por "+a.transferidoPor:"")+"."}):null));
   return h("div",{class:"ag-item "+(virt?"v":"p")},h("div",{class:"ag-hora",text:a.hora||""}),main);
 }
@@ -2002,8 +2017,57 @@ function textoDePlanilha(ab){
   var out="";for(var i=0;i<u.length;i+=8192)out+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
   return out;
 }
+/* Linhas tachadas na planilha significam audiência cancelada. O leitor de planilhas
+   não expõe o tachado, então lemos a formatação direto do arquivo (xlsx/xlsm são zip). */
+function conteudoDe(files,caminho){
+  var f=files&&files[caminho];if(!f)return "";
+  var c=f.content;if(c==null)return "";
+  if(typeof c==="string")return c;
+  try{return textoDePlanilha(c.buffer&&c.byteLength!==undefined?c.buffer.slice(c.byteOffset,c.byteOffset+c.byteLength):c);}catch(e){return "";}
+}
+function linhasTachadas(wb,aba){
+  var marcadas={};
+  try{
+    var files=wb&&wb.files;if(!files)return marcadas;
+    var st=conteudoDe(files,"xl/styles.xml");if(!st)return marcadas;
+    var blocoF=(st.match(/<fonts[\s\S]*?<\/fonts>/)||[""])[0];
+    var fontes=blocoF.match(/<font>[\s\S]*?<\/font>|<font\s*\/>/g)||[];
+    var fTach=fontes.map(function(f){return /<strike\s*\/>|<strike[^>]*val="(1|true)"/.test(f);});
+    if(fTach.indexOf(true)<0)return marcadas;
+    var blocoX=(st.match(/<cellXfs[\s\S]*?<\/cellXfs>/)||[""])[0];
+    var xfs=blocoX.match(/<xf[^>]*\/>|<xf[^>]*>[\s\S]*?<\/xf>/g)||[];
+    var xTach=xfs.map(function(x){var m=/fontId="(\d+)"/.exec(x);return !!(m&&fTach[+m[1]]);});
+    var caminho="xl/worksheets/sheet1.xml";
+    var wbx=conteudoDe(files,"xl/workbook.xml"),rels=conteudoDe(files,"xl/_rels/workbook.xml.rels");
+    if(wbx&&rels){
+      var abas=wbx.match(/<sheet[^>]*\/>/g)||[],rid="";
+      abas.forEach(function(t){
+        var mn=/name="([^"]*)"/.exec(t),mr=/r:id="([^"]*)"/.exec(t);
+        if(mn&&mr&&mn[1].replace(/&amp;/g,"&")===aba)rid=mr[1];
+      });
+      if(rid){
+        var re=new RegExp('<Relationship[^>]*Id="'+rid+'"[^>]*>'),mrel=re.exec(rels);
+        if(mrel){var mt=/Target="([^"]*)"/.exec(mrel[0]);
+          if(mt){var alvo=mt[1].replace(/^\/?xl\//,"").replace(/^\//,"");caminho="xl/"+alvo;}}
+      }
+    }
+    var sx=conteudoDe(files,caminho);if(!sx)return marcadas;
+    (sx.match(/<row[^>]*\/>|<row[^>]*>[\s\S]*?<\/row>/g)||[]).forEach(function(linha){
+      var mr=/<row[^>]*\sr="(\d+)"/.exec(linha);if(!mr)return;
+      var cels=linha.match(/<c\s[^>]*\/>|<c\s[^>]*>[\s\S]*?<\/c>/g)||[],n=0,t=0;
+      cels.forEach(function(c){
+        if(!/<v>|<is>/.test(c))return;
+        n++;var ms=/\ss="(\d+)"/.exec(c);if(ms&&xTach[+ms[1]])t++;
+      });
+      if(!n)return;
+      var mrs=/<row[^>]*\ss="(\d+)"[^>]*customFormat="1"/.exec(linha);
+      if(t>=Math.max(2,Math.ceil(n/2))||(mrs&&xTach[+mrs[1]]&&t>0))marcadas[+mr[1]]=true;
+    });
+  }catch(e){}
+  return marcadas;
+}
 function lerAgenda(buf){
-  var wb=typeof buf==="string"?XLSX.read(buf,{type:"string",raw:true}):XLSX.read(buf,{type:"array"});
+  var wb=typeof buf==="string"?XLSX.read(buf,{type:"string",raw:true}):XLSX.read(buf,{type:"array",bookFiles:true});
   var ws=wb.Sheets[wb.SheetNames[0]];
   var rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});
   var hi=-1,map={};
@@ -2012,10 +2076,13 @@ function lerAgenda(buf){
     if(m.dia!==undefined&&m.proc!==undefined){hi=i;map=m;}
   }
   if(hi<0)throw new Error("Não encontrei o cabeçalho da planilha. A primeira aba precisa ter uma coluna de data (Dia ou Data) e uma de processo (Nº do processo ou Processo (CNJ)). Servem a pauta da semana e o arquivo Agenda_semana.");
-  var out={},extra={},ign=0,semLink=0,unif=0;
+  var tach=linhasTachadas(wb,wb.SheetNames[0]),linha0=0;
+  try{linha0=XLSX.utils.decode_range(ws["!ref"]).s.r;}catch(e){}
+  var out={},extra={},ign=0,semLink=0,unif=0,canc=0;
   function cel(r,k){return map[k]===undefined?"":r[map[k]];}
   for(var j=hi+1;j<rows.length;j++){
     var r=rows[j],dia=parseDia(cel(r,"dia")),proc=String(cel(r,"proc")||"").trim();
+    if(tach[linha0+j+1]){if(dia||proc)canc++;continue;}
     if(!dia||!proc){if(r.some(function(c){return c!=="";}))ign++;continue;}
     var advRaw=String(cel(r,"adv")||"").trim(),adv=normAdv(advRaw);if(adv!==advRaw)unif++;
     var lk=(/https?:\/\/[^\s,)"]+/.exec(String(cel(r,"link")||""))||[""])[0];
@@ -2040,7 +2107,7 @@ function lerAgenda(buf){
     return {id:a.id,dia:a.dia,hora:a.hora,formato:a.formato,tipo:a.tipo,vara:a.vara,processo:a.processo,reclamante:a.reclamante,reclamadas:a.reclamadas,valor:a.valor,adv:a.adv,semana:a.semana,
       cobertura:x.cob||"",sugMin:x.min==null?null:x.min,sugMax:x.max==null?null:x.max,sugSituacao:x.sit||"",oportunidade:a.oportunidade||"",contatos:cont[a.processo]||[],importadoEm:a.importadoEm};
   });
-  return {lista:lista,acordos:acordos,ignoradas:ign,semLink:semLink,unificados:unif};
+  return {lista:lista,acordos:acordos,ignoradas:ign,semLink:semLink,unificados:unif,canceladas:canc};
 }
 var CT_COLS=[["proc",/processo/],["quem",/^reclamada representada/],["patrono",/^patrono/],["origem",/^origem/],["wa",/^whatsapp normalizado/],["emails",/^e mail/],["tel",/^telefone/],["classif",/^classificacao/],["vinculo",/^vinculo/],["obs",/^observacoes/]];
 function lerContatos(wb){
@@ -2089,6 +2156,7 @@ function viewImpAgenda(root){
       if(res.semLink)avisos.push(res.semLink+" audiência(s) virtual(is) sem link.");
       if(res.ignoradas)avisos.push(res.ignoradas+" linha(s) ignorada(s) por falta de dia ou processo.");
       if(res.unificados)avisos.push(res.unificados+" nome(s) de advogado unificado(s).");
+      if(res.canceladas)avisos.push(res.canceladas+" linha(s) tachada(s) na planilha ficaram de fora (audiências canceladas).");
       confirmar("Importar agenda","Serão gravadas "+res.lista.length+" audiência(s) da semana de "+semsL.map(weekLabel).join(" e ")+". A agenda dessa semana será substituída: audiências que não estiverem na planilha serão removidas. "+resumo+". "+avisos.join(" "),"Importar").then(function(ok){
         if(!ok){fileIn.value="";return;}
         bPick.disabled=true;st.textContent="Importando…";
@@ -2142,6 +2210,26 @@ function renderEquipeLista(){
       h("button",{class:"btn danger sm",type:"button",text:"Remover",onclick:function(){
         confirmar("Remover vínculo","A conta "+(x.email||x.id)+" deixará de ver audiências.","Remover").then(function(ok){if(ok)Store.deleteEquipe(x.id).catch(function(e){toast(errMsg(e));});});}})));
   });
+}
+
+/* Cancelamento de audiência: sai da lista da equipe, mas o registro continua
+   guardado para a liderança poder reativar e para sobreviver a uma reimportação. */
+function cancelarAud(a){
+  confirmar("Cancelar audiência","A audiência de "+br(a.dia)+" às "+(a.hora||"")+" ("+(a.vara||"")+") sai da lista da equipe e da aba Acordos. Você pode reativá-la depois.","Cancelar audiência").then(function(ok){
+    if(!ok)return;
+    var patch={cancelada:true,canceladaEm:Date.now(),canceladaPor:S.perfil.nome||S.user&&S.user.email||""};
+    Store.updateAudiencia(a.id,patch).then(function(){
+      try{Store.updateAcordo&&Store.updateAcordo(a.id,{cancelada:true}).catch(function(){});}catch(e){}
+      toast("Audiência cancelada.");
+    }).catch(function(e){toast(errMsg(e)||"Não foi possível cancelar.");});
+  });
+}
+function reativarAud(a){
+  var patch={cancelada:false,canceladaEm:null,canceladaPor:""};
+  Store.updateAudiencia(a.id,patch).then(function(){
+    try{Store.updateAcordo&&Store.updateAcordo(a.id,{cancelada:false}).catch(function(){});}catch(e){}
+    toast("Audiência reativada.");
+  }).catch(function(e){toast(errMsg(e)||"Não foi possível reativar.");});
 }
 
 /* ====================== Cores por audiencista e transferência ====================== */
@@ -2252,7 +2340,7 @@ function renderAcordos(){
   q.addEventListener("input",function(){S.acFil.q=q.value;renderAcLista();});
   bar.appendChild(h("div",{class:"field",style:"margin:0;min-width:220px"},q));
   var TB2=mkToolbar(bar);
-  var daSemAc=S.acordos.filter(function(a){return a.semana===S.acSem;}),trtsAc={};
+  var daSemAc=S.acordos.filter(function(a){return a.semana===S.acSem&&!a.cancelada;}),trtsAc={};
   daSemAc.forEach(function(a){var tn=trtDe(a);if(tn)trtsAc[tn]=1;});
   var AF=S.acFil;if(AF.trt&&!trtsAc[AF.trt])AF.trt="";
   var optTrtAc=[["","Todos os TRTs"]].concat(Object.keys(trtsAc).map(Number).sort(function(x,y){return x-y;}).map(function(t){return [String(t),"TRT "+t];}));
