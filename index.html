@@ -3304,39 +3304,91 @@ function mtPdf(P){
   if(window.PA_FONTS&&PA_FONTS.InterR&&PA_FONTS.InterB){
     try{doc.addFileToVFS("Inter-R.ttf",PA_FONTS.InterR);doc.addFont("Inter-R.ttf","Inter","normal");doc.addFileToVFS("Inter-B.ttf",PA_FONTS.InterB);doc.addFont("Inter-B.ttf","Inter","bold");F="Inter";}catch(e){F="helvetica";}
   }
-  var W=210,X0=14,y=0;
+  var W=210,X0=14,X1=196,FIM=272,y=0;
   function cor(hex,t){var c=[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];if(t==="f")doc.setFillColor(c[0],c[1],c[2]);else if(t==="d")doc.setDrawColor(c[0],c[1],c[2]);else doc.setTextColor(c[0],c[1],c[2]);}
+  function fonte(st,sz,c){doc.setFont(F,st);doc.setFontSize(sz);cor(c);}
+  function corta(t,larg){
+    t=String(t==null?"":t);
+    if(doc.getTextWidth(t)<=larg)return t;
+    while(t.length>1&&doc.getTextWidth(t+"…")>larg)t=t.slice(0,-1);
+    return t+"…";
+  }
   function cabeca(){
     cor("#003B5C","f");doc.rect(0,0,W,24,"F");
-    doc.setFont(F,"bold");doc.setFontSize(14);cor("#FFFFFF");doc.text("Pinheiro & Almeida Advogados Associados",X0,11);
-    doc.setFont(F,"normal");doc.setFontSize(10);doc.text(P.per.titulo+" | "+P.per.label,X0,18);y=34;
+    fonte("bold",14,"#FFFFFF");doc.text("Pinheiro & Almeida Advogados Associados",X0,11);
+    fonte("normal",10,"#FFFFFF");doc.text(corta(P.per.titulo+" | "+P.per.label,X1-X0),X0,18);
+    y=34;
   }
-  function nova(n){if(y+n>280){doc.addPage();cabeca();}}
+  /* reserva espaço: quebra a página antes de desenhar um bloco que não cabe */
+  function cabe(n,aoVirar){if(y+n<=FIM)return;doc.addPage();cabeca();if(aoVirar)aoVirar();}
+
+  /* colunas da tabela: números e valores alinhados à direita, nomes à esquerda */
+  var COLS=[{t:"Audiencista",x:X0,l:44},{t:"Conv.",x:68,r:1},{t:"Aval.",x:84,r:1},
+            {t:"Conversões",x:118,r:1},{t:"Coletivo",x:145,r:1},{t:"Avaliações",x:172,r:1},{t:"Total",x:X1,r:1}];
+  function linhaTab(v,st,sz){
+    COLS.forEach(function(c,i){
+      fonte(st,sz,st==="bold"?"#003B5C":"#2A2F35");
+      doc.text(c.r?String(v[i]):corta(v[i],c.l),c.x,y,c.r?{align:"right"}:null);
+    });
+  }
+  function cabecaTab(){
+    cabe(16);cor("#E1E9F0","f");doc.rect(X0,y-4.6,X1-X0,7,"F");
+    linhaTab(COLS.map(function(c){return c.t;}),"bold",9);y+=7;
+  }
+
   cabeca();
-  doc.setFont(F,"bold");doc.setFontSize(11);cor("#2A2F35");
-  doc.text("Resumo",X0,y);y+=6;doc.setFont(F,"normal");doc.setFontSize(10);
+  fonte("bold",11,"#2A2F35");doc.text("Resumo",X0,y);y+=6;
+  fonte("normal",10,"#2A2F35");
   doc.text("Conversões do setor: "+P.totalConv+"    Avaliações de 5 estrelas: "+P.totalAval+"    Total a pagar: "+mtMoney(P.totalPagar),X0,y);y+=5;
-  doc.text("Semanas com meta coletiva atingida: "+P.semanasColet+" de "+P.nSem+(P.semPrint?"    Avaliações sem print: "+P.semPrint:""),X0,y);y+=9;
-  var cols=[["Audiencista",14],["Conv.",78],["Aval.",96],["Conversões",112],["Coletivo",138],["Avaliações",160],["Total",186]];
-  nova(14);cor("#E1E9F0","f");doc.rect(X0,y-4.5,W-2*X0,7,"F");doc.setFont(F,"bold");doc.setFontSize(9);cor("#003B5C");
-  cols.forEach(function(c){doc.text(c[0],c[1],y,c[0]==="Total"?{align:"right"}:null);});y+=7;
-  doc.setFont(F,"normal");cor("#2A2F35");
+  doc.text("Semanas com meta coletiva atingida: "+P.semanasColet+" de "+P.nSem+(P.semPrint?"    Avaliações sem print: "+P.semPrint:""),X0,y);y+=10;
+
+  cabecaTab();
+  var som={nc:0,na:0,pc:0,bo:0,pa:0,tt:0};
   P.rows.forEach(function(r){
-    nova(8);var v=[r.nome,String(r.nc),String(r.na),mtMoney(r.premioConv),mtMoney(r.bonus),mtMoney(r.premioAval),mtMoney(r.total)];
-    cols.forEach(function(c,i){doc.text(v[i],c[1],y,c[0]==="Total"?{align:"right"}:null);});
-    cor("#D9DEE3","d");doc.line(X0,y+2,W-X0,y+2);y+=7;
+    cabe(9,cabecaTab);
+    linhaTab([r.nome,r.nc,r.na,mtMoney(r.premioConv),mtMoney(r.bonus),mtMoney(r.premioAval),mtMoney(r.total)],"normal",9);
+    som.nc+=r.nc||0;som.na+=r.na||0;som.pc+=r.premioConv||0;som.bo+=r.bonus||0;som.pa+=r.premioAval||0;som.tt+=r.total||0;
+    cor("#D9DEE3","d");doc.setLineWidth(.2);doc.line(X0,y+2.4,X1,y+2.4);y+=7;
   });
-  y+=4;
+  if(P.rows.length){
+    cabe(10,cabecaTab);
+    cor("#003B5C","d");doc.setLineWidth(.4);doc.line(X0,y-4.2,X1,y-4.2);
+    linhaTab(["Total do setor",som.nc,som.na,mtMoney(som.pc),mtMoney(som.bo),mtMoney(som.pa),mtMoney(som.tt)],"bold",9);
+    y+=11;
+  }
+
+  /* Detalhamento: cada linha longa é quebrada e o y anda por linha, não por item */
+  fonte("bold",11,"#2A2F35");cabe(12);doc.text("Detalhamento",X0,y);y+=7;
+  var LARG=X1-X0-6;
+  function paragrafo(t){
+    doc.splitTextToSize(t,LARG).forEach(function(l){cabe(6);doc.text(l,X0+6,y);y+=4.6;});
+  }
   P.rows.forEach(function(r){
-    nova(14);doc.setFont(F,"bold");doc.setFontSize(10);cor("#003B5C");doc.text(r.nome,X0,y);y+=5;
-    doc.setFont(F,"normal");doc.setFontSize(9);cor("#2A2F35");
-    r.convs.forEach(function(c){nova(6);doc.text(doc.splitTextToSize(br(c.data)+"  Conversão ("+(MT_ORIG[c.origem]||c.origem)+"): "+c.cliente+(c.obs?" | "+c.obs:""),W-2*X0-4),X0+3,y);y+=5;});
-    r.avals.forEach(function(a){nova(6);doc.text(doc.splitTextToSize(br(a.data)+"  Avaliação "+a.nota+" estrelas"+(a.autor?": "+a.autor:"")+(a.obs?" | "+a.obs:"")+(a.cita?" | cita o atendimento":"")+(+a.nota===5&&!a.temPrint?" | sem print":""),W-2*X0-4),X0+3,y);y+=5;});
-    if(!r.convs.length&&!r.avals.length){doc.text("Sem lançamentos no período.",X0+3,y);y+=5;}
-    y+=3;
+    cabe(16);fonte("bold",10,"#003B5C");doc.text(corta(r.nome,X1-X0),X0,y);y+=5.4;
+    fonte("normal",9,"#2A2F35");
+    r.convs.forEach(function(c){
+      fonte("normal",9,"#2A2F35");
+      paragrafo(br(c.data)+"   Conversão ("+(MT_ORIG[c.origem]||c.origem)+"): "+(c.cliente||"")+(c.obs?" | "+c.obs:""));
+    });
+    r.avals.forEach(function(a){
+      fonte("normal",9,"#2A2F35");
+      paragrafo(br(a.data)+"   Avaliação "+a.nota+" estrelas"+(a.autor?": "+a.autor:"")+(a.obs?" | "+a.obs:"")+(a.cita?" | cita o atendimento":"")+(+a.nota===5&&!a.temPrint?" | sem print":""));
+    });
+    if(!r.convs.length&&!r.avals.length){fonte("normal",9,"#5B6670");cabe(6);doc.text("Sem lançamentos no período.",X0+6,y);y+=4.6;}
+    y+=3.6;
   });
-  nova(24);doc.setFont(F,"bold");doc.setFontSize(9);cor("#003B5C");doc.text("Regras",X0,y);y+=5;doc.setFont(F,"normal");cor("#5B6670");
-  doc.splitTextToSize(mtRegrasTexto(),W-2*X0).forEach(function(l){nova(5);doc.text(l,X0,y);y+=4.5;});
+
+  cabe(14);fonte("bold",9,"#003B5C");doc.text("Regras",X0,y);y+=5;
+  fonte("normal",9,"#5B6670");
+  doc.splitTextToSize(mtRegrasTexto(),X1-X0).forEach(function(l){cabe(6);fonte("normal",9,"#5B6670");doc.text(l,X0,y);y+=4.5;});
+
+  var n=doc.getNumberOfPages(),hoje=br(dateKey0());
+  for(var i=1;i<=n;i++){
+    doc.setPage(i);fonte("normal",8,"#8A939B");
+    cor("#E1E9F0","d");doc.setLineWidth(.2);doc.line(X0,283,X1,283);
+    doc.text("Canal com a Liderança · gerado em "+hoje,X0,288);
+    doc.text("Página "+i+" de "+n,X1,288,{align:"right"});
+  }
   return doc;
 }
 function mtXlsx(P){
