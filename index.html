@@ -160,6 +160,30 @@ main{padding-top:24px;padding-bottom:72px}
 .toolbar .field input,.toolbar .field select{background:var(--surface-0)}
 .countline{font-size:13px;color:var(--text-secondary);margin:0 0 14px}
 
+/* Varas e magistrados */
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.mag-card{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:var(--surface-0);border:1px solid var(--border-subtle);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.mag-card:hover{border-color:var(--border-strong);background:var(--surface-100)}
+.mag-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mag-nome{font:600 15px var(--sans)}
+.mag-vara{font-size:13px;color:var(--text-secondary)}
+.mag-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.mag-b{font-size:11.5px;color:var(--text-secondary);background:var(--surface-100);border:1px solid var(--border-subtle);border-radius:999px;padding:2px 9px}
+.mag-tend{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid}
+.mag-tend.adiantado{color:#0f7a43;border-color:#0f7a43;background:rgba(22,192,96,.1)}
+.mag-tend.pontual{color:var(--brand-navy-text);border-color:var(--brand-navy-text);background:rgba(0,59,92,.08)}
+.mag-tend.atrasado{color:var(--brand-red-text);border-color:var(--brand-red-text);background:rgba(168,52,64,.08)}
+.mag-tend.indefinido{color:var(--text-secondary);border-color:var(--border-strong)}
+.mag-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.mag-head .mag-tend{margin-right:auto}
+.mag-sec{border:1px solid var(--border-subtle);border-radius:14px;background:var(--surface-0);padding:16px 18px;margin-bottom:12px}
+.mag-sec h3{font:600 14px var(--sans);margin:0 0 12px}
+.mag-sec .field input[type=time]{width:100%;background:var(--surface-0);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:11px 12px}
+.pont-row{display:grid;grid-template-columns:92px 132px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-subtle);font-size:13.5px}
+.pont-row:last-child{border-bottom:0}
+.pont-obs{color:var(--text-secondary);margin-left:8px}
+@media (max-width:640px){.pont-row{grid-template-columns:1fr auto;row-gap:4px}.pont-row>span:nth-child(2){grid-column:1}}
+
 /* Faixas de aviso */
 .banner{border:1px solid var(--c,var(--border-strong));border-left-width:4px;border-radius:12px;background:var(--surface-100);padding:12px 16px;margin-top:20px;font-size:14px;display:flex;gap:12px 20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .banner.err{--c:var(--brand-red-text)}
@@ -483,6 +507,7 @@ details.ac summary:hover{background:var(--surface-100)}
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p style="padding:24px">Esta página precisa de JavaScript para funcionar.</p></noscript>
 
+<script type="application/json" id="trt-data">{"TRT-1":{"nome":"Rio de Janeiro","comarcas":[{"comarca":"Rio de Janeiro","varas":82,"confidence":"alta"},{"comarca":"Niterói","varas":8,"confidence":"alta"},{"comarca":"Duque de Caxias","varas":7,"confidence":"alta"},{"comarca":"Nova Iguaçu","varas":7,"confidence":"alta"},{"comarca":"São Gonçalo","varas":6,"confidence":"alta"},{"comarca":"Campos dos Goytacazes","varas":4,"confidence":"alta"},{"comarca":"Macaé","varas":3,"confidence":"alta"},{"comarca":"São João de Meriti","varas":3,"confidence":"alta"},{"comarca":"Volta Redonda","varas":3,"confidence":"alta"},{"comarca":"Cabo Frio","varas":2,"confidence":"alta"},{"comarca":"Itaboraí","varas":2,"confidence":"alta"},{"comarca":"Itaguaí","varas":2,"confidence":"alta"},{"comarca":"Nova Friburgo","varas":2,"confidence":"alta"},{"comarca":"Petrópolis","varas":2,"confidence":"alta"},{"comarca":"Resende","varas":2,"confidence":"alta"},{"comarca":"Angra dos Reis","varas":1,"confidence":"alta"},{"comarca":"Araruama","varas":1,"confidence":"alta"},{"comarca":"Barra do Piraí","varas":1,"confidence":"alta"},{"comarca":"Barra Mansa","varas":1,"confidence":"alta"},{"comarca":"Itaperuna","varas":1,"confidence":"alta"},{"comarca":"Magé","varas":1,"confidence":"alta"},{"comarca":"Maricá","varas":1,"confidence":"alta"},{"comarca":"Nilópolis","varas":1,"confidence":"alta"},{"comarca":"Queimados","varas":1,"confidence":"alta"},{"comarca":"Teresópolis","varas":1,"confidence":"alta"},{"comarca":"Três Rios","varas":1,"confidence":"alta"}]},"TRT-2":{"nome":"São Paulo (Capital, Grande São Paulo e Baixada Santista)","comarcas":[{"comarca":"São Paulo (Fórum Ruy Barbosa)","varas":90,"confidence":"alta"},{"comarca":"São Paulo (Zona Sul)","varas":20,"confidence":"alta"},{"comarca":"São Paulo (Zona Leste)","varas":14,"confidence":"alta"},{"comarca":"Guarulhos","varas":13,"confidence":"alta"},{"comarca":"São Bernardo do Campo","varas":8,"confidence":"alta"},{"comarca":"Santos","varas":7,"confidence":"alta"},{"comarca":"Osasco","varas":6,"confidence":"alta"},{"comarca":"Santo André","varas":5,"confidence":"alta"},{"comarca":"Barueri","varas":5,"confidence":"alta"},{"comarca":"Diadema","varas":4,"confidence":"alta"},{"comarca":"Mogi das Cruzes","varas":4,"confidence":"alta"},{"comarca":"Cubatão","varas":3,"confidence":"alta"},{"comarca":"São Caetano do Sul","varas":3,"confidence":"alta"},{"comarca":"Guarujá","varas":3,"confidence":"alta"},{"comarca":"Mauá","varas":3,"confidence":"média"},{"comarca":"Praia Grande","varas":2,"confidence":"alta"},{"comarca":"São Vicente","varas":2,"confidence":"alta"},{"comarca":"Taboão da Serra","varas":2,"confidence":"alta"},{"comarca":"Itapecerica da Serra","varas":2,"confidence":"alta"},{"comarca":"Cotia","varas":2,"confidence":"alta"},{"comarca":"Carapicuíba","varas":2,"confidence":"alta"},{"comarca":"Itaquaquecetuba","varas":2,"confidence":"média"},{"comarca":"Franco da Rocha","varas":2,"confidence":"alta"},{"comarca":"Suzano","varas":2,"confidence":"alta"},{"comarca":"Santana de Parnaíba","varas":2,"confidence":"alta"},{"comarca":"Cajamar","varas":1,"confidence":"alta"},{"comarca":"Arujá","varas":1,"confidence":"alta"},{"comarca":"Jandira","varas":1,"confidence":"alta"},{"comarca":"Itapevi","varas":1,"confidence":"alta"},{"comarca":"Embu das Artes","varas":1,"confidence":"alta"},{"comarca":"Ferraz de Vasconcelos","varas":1,"confidence":"alta"},{"comarca":"Poá","varas":1,"confidence":"alta"},{"comarca":"Ribeirão Pires","varas":1,"confidence":"alta"},{"comarca":"Caieiras","varas":1,"confidence":"alta"}]},"TRT-3":{"nome":"Minas Gerais","comarcas":[{"comarca":"Belo Horizonte","varas":48,"confidence":"alta"},{"comarca":"Contagem","varas":6,"confidence":"alta"},{"comarca":"Betim","varas":6,"confidence":"alta"},{"comarca":"Uberlândia","varas":6,"confidence":"alta"},{"comarca":"Juiz de Fora","varas":5,"confidence":"alta"},{"comarca":"Coronel Fabriciano","varas":4,"confidence":"alta"},{"comarca":"Uberaba","varas":4,"confidence":"alta"},{"comarca":"Governador Valadares","varas":3,"confidence":"alta"},{"comarca":"Montes Claros","varas":3,"confidence":"alta"},{"comarca":"Pouso Alegre","varas":3,"confidence":"alta"},{"comarca":"Sete Lagoas","varas":3,"confidence":"alta"},{"comarca":"Alfenas","varas":2,"confidence":"alta"},{"comarca":"Araguari","varas":2,"confidence":"alta"},{"comarca":"Barbacena","varas":2,"confidence":"alta"},{"comarca":"Divinópolis","varas":2,"confidence":"alta"},{"comarca":"Formiga","varas":2,"confidence":"alta"},{"comarca":"Itabira","varas":2,"confidence":"alta"},{"comarca":"Ituiutaba","varas":2,"confidence":"alta"},{"comarca":"João Monlevade","varas":2,"confidence":"alta"},{"comarca":"Nova Lima","varas":2,"confidence":"alta"},{"comarca":"Ouro Preto","varas":2,"confidence":"alta"},{"comarca":"Passos","varas":2,"confidence":"alta"},{"comarca":"Pedro Leopoldo","varas":2,"confidence":"alta"},{"comarca":"Poços de Caldas","varas":2,"confidence":"alta"},{"comarca":"Varginha","varas":2,"confidence":"alta"},{"comarca":"Almenara","varas":1,"confidence":"alta"},{"comarca":"Araçuaí","varas":1,"confidence":"alta"},{"comarca":"Araxá","varas":1,"confidence":"alta"},{"comarca":"Bom Despacho","varas":1,"confidence":"alta"},{"comarca":"Caratinga","varas":1,"confidence":"alta"},{"comarca":"Cataguases","varas":1,"confidence":"alta"},{"comarca":"Caxambu","varas":1,"confidence":"alta"},{"comarca":"Congonhas","varas":1,"confidence":"alta"},{"comarca":"Conselheiro Lafaiete","varas":1,"confidence":"alta"},{"comarca":"Curvelo","varas":1,"confidence":"alta"},{"comarca":"Diamantina","varas":1,"confidence":"alta"},{"comarca":"Frutal","varas":1,"confidence":"alta"},{"comarca":"Guanhães","varas":1,"confidence":"alta"},{"comarca":"Guaxupé","varas":1,"confidence":"alta"},{"comarca":"Itajubá","varas":1,"confidence":"alta"},{"comarca":"Itaúna","varas":1,"confidence":"alta"},{"comarca":"Iturama","varas":1,"confidence":"alta"},{"comarca":"Januária","varas":1,"confidence":"alta"},{"comarca":"Lavras","varas":1,"confidence":"alta"},{"comarca":"Manhuaçu","varas":1,"confidence":"alta"},{"comarca":"Monte Azul","varas":1,"confidence":"alta"},{"comarca":"Muriaé","varas":1,"confidence":"alta"},{"comarca":"Nanuque","varas":1,"confidence":"alta"},{"comarca":"Pará de Minas","varas":1,"confidence":"alta"},{"comarca":"Paracatu","varas":1,"confidence":"alta"},{"comarca":"Patos de Minas","varas":1,"confidence":"alta"},{"comarca":"Patrocínio","varas":1,"confidence":"alta"},{"comarca":"Pirapora","varas":1,"confidence":"alta"},{"comarca":"Ponte Nova","varas":1,"confidence":"alta"},{"comarca":"Ribeirão das Neves","varas":1,"confidence":"alta"},{"comarca":"Sabará","varas":1,"confidence":"alta"},{"comarca":"Santa Luzia","varas":1,"confidence":"alta"},{"comarca":"Santa Rita do Sapucaí","varas":1,"confidence":"alta"},{"comarca":"São João Del Rei","varas":1,"confidence":"alta"},{"comarca":"São Sebastião do Paraíso","varas":1,"confidence":"alta"},{"comarca":"Teófilo Otoni","varas":1,"confidence":"alta"},{"comarca":"Três Corações","varas":1,"confidence":"alta"},{"comarca":"Ubá","varas":1,"confidence":"alta"},{"comarca":"Unaí","varas":1,"confidence":"alta"}]},"TRT-4":{"nome":"Rio Grande do Sul","comarcas":[{"comarca":"Porto Alegre","varas":30,"confidence":"alta"},{"comarca":"Caxias do Sul","varas":6,"confidence":"alta"},{"comarca":"Canoas","varas":5,"confidence":"alta"},{"comarca":"Novo Hamburgo","varas":5,"confidence":"alta"},{"comarca":"Pelotas","varas":4,"confidence":"alta"},{"comarca":"Rio Grande","varas":4,"confidence":"alta"},{"comarca":"Gravataí","varas":4,"confidence":"alta"},{"comarca":"São Leopoldo","varas":4,"confidence":"alta"},{"comarca":"Taquara","varas":4,"confidence":"alta"},{"comarca":"Passo Fundo","varas":4,"confidence":"alta"},{"comarca":"Sapiranga","varas":3,"confidence":"alta"},{"comarca":"Erechim","varas":3,"confidence":"alta"},{"comarca":"Santa Cruz do Sul","varas":3,"confidence":"alta"},{"comarca":"Cachoeirinha","varas":2,"confidence":"alta"},{"comarca":"Esteio","varas":2,"confidence":"alta"},{"comarca":"Sapucaia do Sul","varas":2,"confidence":"alta"},{"comarca":"Gramado","varas":2,"confidence":"alta"},{"comarca":"Bento Gonçalves","varas":2,"confidence":"alta"},{"comarca":"Santa Maria","varas":2,"confidence":"alta"},{"comarca":"Santa Rosa","varas":2,"confidence":"alta"},{"comarca":"Lajeado","varas":2,"confidence":"alta"},{"comarca":"Estrela","varas":2,"confidence":"alta"},{"comarca":"Uruguaiana","varas":2,"confidence":"alta"},{"comarca":"Bagé","varas":2,"confidence":"alta"},{"comarca":"Arroio Grande","varas":1,"confidence":"alta"},{"comarca":"Santa Vitória do Palmar","varas":1,"confidence":"alta"},{"comarca":"Camaquã","varas":1,"confidence":"alta"},{"comarca":"Torres","varas":1,"confidence":"alta"},{"comarca":"Guaíba","varas":1,"confidence":"alta"},{"comarca":"Alvorada","varas":1,"confidence":"alta"},{"comarca":"Montenegro","varas":1,"confidence":"alta"},{"comarca":"Osório","varas":1,"confidence":"alta"},{"comarca":"Estância Velha","varas":1,"confidence":"alta"},{"comarca":"Viamão","varas":1,"confidence":"alta"},{"comarca":"São Jerônimo","varas":1,"confidence":"alta"},{"comarca":"Vacaria","varas":1,"confidence":"alta"},{"comarca":"Lagoa Vermelha","varas":1,"confidence":"alta"},{"comarca":"Farroupilha","varas":1,"confidence":"alta"},{"comarca":"Palmeira das Missões","varas":1,"confidence":"alta"},{"comarca":"Frederico Westphalen","varas":1,"confidence":"alta"},{"comarca":"Carazinho","varas":1,"confidence":"alta"},{"comarca":"Soledade","varas":1,"confidence":"alta"},{"comarca":"Ijuí","varas":1,"confidence":"alta"},{"comarca":"Cruz Alta","varas":1,"confidence":"alta"},{"comarca":"Três Passos","varas":1,"confidence":"alta"},{"comarca":"Cachoeira do Sul","varas":1,"confidence":"alta"},{"comarca":"Santo Ângelo","varas":1,"confidence":"alta"},{"comarca":"Triunfo","varas":1,"confidence":"alta"},{"comarca":"Encantado","varas":1,"confidence":"alta"},{"comarca":"Alegrete","varas":1,"confidence":"alta"},{"comarca":"Santiago","varas":1,"confidence":"alta"},{"comarca":"Rosário do Sul","varas":1,"confidence":"alta"},{"comarca":"Sant'Ana do Livramento","varas":1,"confidence":"alta"},{"comarca":"São Gabriel","varas":1,"confidence":"alta"},{"comarca":"São Borja","varas":1,"confidence":"alta"}]},"TRT-5":{"nome":"Bahia","comarcas":[{"comarca":"Salvador","varas":39,"confidence":"alta"},{"comarca":"Feira de Santana","varas":6,"confidence":"alta"},{"comarca":"Camaçari","varas":5,"confidence":"alta"},{"comarca":"Itabuna","varas":4,"confidence":"alta"},{"comarca":"Alagoinhas","varas":2,"confidence":"alta"},{"comarca":"Candeias","varas":2,"confidence":"alta"},{"comarca":"Juazeiro","varas":2,"confidence":"alta"},{"comarca":"Simões Filho","varas":2,"confidence":"alta"},{"comarca":"Teixeira de Freitas","varas":2,"confidence":"alta"},{"comarca":"Ilhéus","varas":2,"confidence":"alta"},{"comarca":"Vitória da Conquista","varas":2,"confidence":"alta"},{"comarca":"Irecê","varas":1,"confidence":"alta"},{"comarca":"Itaberaba","varas":1,"confidence":"alta"},{"comarca":"Barreiras","varas":1,"confidence":"alta"},{"comarca":"Bom Jesus da Lapa","varas":1,"confidence":"alta"},{"comarca":"Brumado","varas":1,"confidence":"alta"},{"comarca":"Itapetinga","varas":1,"confidence":"alta"},{"comarca":"Jacobina","varas":1,"confidence":"alta"},{"comarca":"Jequié","varas":1,"confidence":"alta"},{"comarca":"Conceição do Coité","varas":1,"confidence":"alta"},{"comarca":"Paulo Afonso","varas":1,"confidence":"alta"},{"comarca":"Cruz das Almas","varas":1,"confidence":"alta"},{"comarca":"Porto Seguro","varas":1,"confidence":"alta"},{"comarca":"Euclides da Cunha","varas":1,"confidence":"alta"},{"comarca":"Santo Amaro","varas":1,"confidence":"alta"},{"comarca":"Eunápolis","varas":1,"confidence":"alta"},{"comarca":"Santo Antônio de Jesus","varas":1,"confidence":"alta"},{"comarca":"Senhor do Bonfim","varas":1,"confidence":"alta"},{"comarca":"Guanambi","varas":1,"confidence":"alta"},{"comarca":"Valença","varas":1,"confidence":"alta"},{"comarca":"Ipiaú","varas":1,"confidence":"alta"}]},"TRT-6":{"nome":"Pernambuco","comarcas":[{"comarca":"Recife","varas":24,"confidence":"média"},{"comarca":"Jaboatão dos Guararapes","varas":2,"confidence":"média"},{"comarca":"Araripina","varas":1,"confidence":"baixa"},{"comarca":"Barreiros","varas":1,"confidence":"baixa"},{"comarca":"Belo Jardim","varas":1,"confidence":"baixa"},{"comarca":"Cabo de Santo Agostinho","varas":1,"confidence":"baixa"},{"comarca":"Carpina","varas":1,"confidence":"baixa"},{"comarca":"Caruaru","varas":1,"confidence":"baixa"},{"comarca":"Garanhuns","varas":1,"confidence":"baixa"},{"comarca":"Goiana","varas":1,"confidence":"baixa"},{"comarca":"Igarassu","varas":1,"confidence":"baixa"},{"comarca":"Ipojuca","varas":1,"confidence":"baixa"},{"comarca":"Limoeiro","varas":1,"confidence":"baixa"},{"comarca":"Nazaré da Mata","varas":1,"confidence":"baixa"},{"comarca":"Olinda","varas":1,"confidence":"baixa"},{"comarca":"Palmares","varas":1,"confidence":"baixa"},{"comarca":"Paulista","varas":1,"confidence":"baixa"},{"comarca":"Pesqueira","varas":1,"confidence":"baixa"},{"comarca":"Petrolina","varas":1,"confidence":"baixa"},{"comarca":"Ribeirão","varas":1,"confidence":"baixa"},{"comarca":"Salgueiro","varas":1,"confidence":"baixa"},{"comarca":"São Lourenço da Mata","varas":1,"confidence":"baixa"},{"comarca":"Serra Talhada","varas":1,"confidence":"baixa"},{"comarca":"Timbaúba","varas":1,"confidence":"baixa"},{"comarca":"Vitória de Santo Antão","varas":1,"confidence":"baixa"}]},"TRT-7":{"nome":"Ceará","comarcas":[{"comarca":"Fortaleza","varas":18,"confidence":"média"},{"comarca":"Juazeiro do Norte","varas":1,"confidence":"baixa"},{"comarca":"Sobral","varas":1,"confidence":"baixa"},{"comarca":"Crato","varas":1,"confidence":"baixa"},{"comarca":"Iguatu","varas":1,"confidence":"baixa"},{"comarca":"Quixadá","varas":1,"confidence":"baixa"},{"comarca":"Itapipoca","varas":1,"confidence":"baixa"},{"comarca":"Maracanaú","varas":1,"confidence":"baixa"}]},"TRT-8":{"nome":"Pará e Amapá","comarcas":[{"comarca":"Belém","varas":19,"confidence":"alta"},{"comarca":"Macapá","varas":8,"confidence":"alta"},{"comarca":"Ananindeua","varas":4,"confidence":"alta"},{"comarca":"Marabá","varas":4,"confidence":"alta"},{"comarca":"Santarém","varas":2,"confidence":"alta"},{"comarca":"Castanhal","varas":1,"confidence":"alta"},{"comarca":"Laranjal do Jari","varas":1,"confidence":"baixa"},{"comarca":"Abaetetuba","varas":1,"confidence":"baixa"},{"comarca":"Altamira","varas":1,"confidence":"baixa"},{"comarca":"Breves","varas":1,"confidence":"baixa"},{"comarca":"Capanema","varas":1,"confidence":"baixa"},{"comarca":"Itaituba","varas":1,"confidence":"baixa"},{"comarca":"Óbidos","varas":1,"confidence":"baixa"},{"comarca":"Paragominas","varas":1,"confidence":"baixa"},{"comarca":"Parauapebas","varas":1,"confidence":"baixa"},{"comarca":"Redenção","varas":1,"confidence":"baixa"},{"comarca":"Santa Izabel do Pará","varas":1,"confidence":"baixa"},{"comarca":"São Félix do Xingu","varas":1,"confidence":"baixa"},{"comarca":"Tucuruí","varas":1,"confidence":"baixa"},{"comarca":"Xinguara","varas":1,"confidence":"baixa"}]},"TRT-9":{"nome":"Paraná","comarcas":[{"comarca":"Curitiba","varas":23,"confidence":"alta"},{"comarca":"Londrina","varas":8,"confidence":"alta"},{"comarca":"Maringá","varas":5,"confidence":"alta"},{"comarca":"Cascavel","varas":4,"confidence":"alta"},{"comarca":"Ponta Grossa","varas":4,"confidence":"alta"},{"comarca":"São José dos Pinhais","varas":4,"confidence":"alta"},{"comarca":"Foz do Iguaçu","varas":3,"confidence":"alta"},{"comarca":"Paranaguá","varas":3,"confidence":"alta"},{"comarca":"Apucarana","varas":2,"confidence":"alta"},{"comarca":"Araucária","varas":2,"confidence":"alta"},{"comarca":"Colombo","varas":2,"confidence":"alta"},{"comarca":"Francisco Beltrão","varas":2,"confidence":"alta"},{"comarca":"Guarapuava","varas":2,"confidence":"alta"},{"comarca":"Pato Branco","varas":2,"confidence":"alta"},{"comarca":"Rolândia","varas":2,"confidence":"alta"},{"comarca":"Toledo","varas":2,"confidence":"alta"},{"comarca":"Umuarama","varas":2,"confidence":"alta"},{"comarca":"Arapongas","varas":1,"confidence":"alta"},{"comarca":"Assis Chateaubriand","varas":1,"confidence":"alta"},{"comarca":"Bandeirantes","varas":1,"confidence":"alta"},{"comarca":"Cambé","varas":1,"confidence":"alta"},{"comarca":"Campo Largo","varas":1,"confidence":"alta"},{"comarca":"Campo Mourão","varas":1,"confidence":"alta"},{"comarca":"Castro","varas":1,"confidence":"alta"},{"comarca":"Cianorte","varas":1,"confidence":"alta"},{"comarca":"Cornélio Procópio","varas":1,"confidence":"alta"},{"comarca":"Dois Vizinhos","varas":1,"confidence":"alta"},{"comarca":"Irati","varas":1,"confidence":"alta"},{"comarca":"Ivaiporã","varas":1,"confidence":"alta"},{"comarca":"Jacarezinho","varas":1,"confidence":"alta"},{"comarca":"Jaguariaíva","varas":1,"confidence":"alta"},{"comarca":"Laranjeiras do Sul","varas":1,"confidence":"alta"},{"comarca":"Marechal Cândido Rondon","varas":1,"confidence":"alta"},{"comarca":"Nova Esperança","varas":1,"confidence":"alta"},{"comarca":"Palmas","varas":1,"confidence":"alta"},{"comarca":"Paranavaí","varas":1,"confidence":"alta"},{"comarca":"Pinhais","varas":1,"confidence":"alta"},{"comarca":"Porecatu","varas":1,"confidence":"alta"},{"comarca":"Santo Antônio da Platina","varas":1,"confidence":"alta"},{"comarca":"Telêmaco Borba","varas":1,"confidence":"alta"},{"comarca":"União da Vitória","varas":1,"confidence":"alta"},{"comarca":"Wenceslau Braz","varas":1,"confidence":"alta"},{"comarca":"Loanda","varas":1,"confidence":"média"},{"comarca":"Medianeira","varas":1,"confidence":"média"},{"comarca":"Pitanga","varas":1,"confidence":"média"}]},"TRT-10":{"nome":"Distrito Federal e Tocantins","comarcas":[{"comarca":"Brasília","varas":20,"confidence":"média"},{"comarca":"Palmas","varas":1,"confidence":"baixa"},{"comarca":"Araguaína","varas":1,"confidence":"baixa"},{"comarca":"Gurupi","varas":1,"confidence":"baixa"},{"comarca":"Guaraí","varas":1,"confidence":"baixa"}]},"TRT-11":{"nome":"Amazonas e Roraima","comarcas":[{"comarca":"Manaus","varas":19,"confidence":"alta"},{"comarca":"Boa Vista","varas":3,"confidence":"alta"},{"comarca":"Coari","varas":1,"confidence":"alta"},{"comarca":"Eirunepé","varas":1,"confidence":"alta"},{"comarca":"Humaitá","varas":1,"confidence":"alta"},{"comarca":"Itacoatiara","varas":1,"confidence":"alta"},{"comarca":"Lábrea","varas":1,"confidence":"alta"},{"comarca":"Manacapuru","varas":1,"confidence":"alta"},{"comarca":"Parintins","varas":1,"confidence":"alta"},{"comarca":"Presidente Figueiredo","varas":1,"confidence":"alta"},{"comarca":"Tabatinga","varas":1,"confidence":"alta"},{"comarca":"Tefé","varas":1,"confidence":"alta"}]},"TRT-12":{"nome":"Santa Catarina","comarcas":[{"comarca":"Florianópolis","varas":7,"confidence":"alta"},{"comarca":"Joinville","varas":5,"confidence":"alta"},{"comarca":"Blumenau","varas":4,"confidence":"alta"},{"comarca":"Chapecó","varas":4,"confidence":"alta"},{"comarca":"Itajaí","varas":3,"confidence":"alta"},{"comarca":"Lages","varas":3,"confidence":"alta"},{"comarca":"São José","varas":3,"confidence":"alta"},{"comarca":"Balneário Camboriú","varas":2,"confidence":"alta"},{"comarca":"Brusque","varas":2,"confidence":"alta"},{"comarca":"Criciúma","varas":3,"confidence":"alta"},{"comarca":"Jaraguá do Sul","varas":2,"confidence":"alta"},{"comarca":"Rio do Sul","varas":2,"confidence":"alta"},{"comarca":"Tubarão","varas":2,"confidence":"alta"},{"comarca":"Araranguá","varas":1,"confidence":"alta"},{"comarca":"Caçador","varas":1,"confidence":"alta"},{"comarca":"Canoinhas","varas":1,"confidence":"alta"},{"comarca":"Concórdia","varas":1,"confidence":"alta"},{"comarca":"Curitibanos","varas":1,"confidence":"alta"},{"comarca":"Fraiburgo","varas":1,"confidence":"alta"},{"comarca":"Imbituba","varas":1,"confidence":"alta"},{"comarca":"Indaial","varas":1,"confidence":"alta"},{"comarca":"Itapema","varas":1,"confidence":"alta"},{"comarca":"Joaçaba","varas":1,"confidence":"alta"},{"comarca":"Mafra","varas":1,"confidence":"alta"},{"comarca":"Navegantes","varas":1,"confidence":"alta"},{"comarca":"Palhoça","varas":1,"confidence":"alta"},{"comarca":"São Bento do Sul","varas":1,"confidence":"alta"},{"comarca":"São Miguel do Oeste","varas":1,"confidence":"alta"},{"comarca":"Timbó","varas":1,"confidence":"alta"},{"comarca":"Videira","varas":1,"confidence":"alta"},{"comarca":"Xanxerê","varas":1,"confidence":"alta"}]},"TRT-13":{"nome":"Paraíba","comarcas":[{"comarca":"João Pessoa","varas":13,"confidence":"alta"},{"comarca":"Campina Grande","varas":7,"confidence":"alta"},{"comarca":"Patos","varas":1,"confidence":"baixa"},{"comarca":"Itaporanga","varas":1,"confidence":"baixa"},{"comarca":"Guarabira","varas":1,"confidence":"baixa"},{"comarca":"Sousa","varas":1,"confidence":"baixa"},{"comarca":"Santa Rita","varas":1,"confidence":"baixa"},{"comarca":"Catolé do Rocha","varas":1,"confidence":"baixa"}]},"TRT-14":{"nome":"Rondônia e Acre","comarcas":[{"comarca":"Porto Velho","varas":8,"confidence":"média"},{"comarca":"Rio Branco","varas":4,"confidence":"média"},{"comarca":"Ji-Paraná","varas":2,"confidence":"média"},{"comarca":"Ariquemes","varas":2,"confidence":"média"},{"comarca":"Vilhena","varas":1,"confidence":"média"},{"comarca":"Cacoal","varas":1,"confidence":"média"},{"comarca":"Guajará-Mirim","varas":1,"confidence":"média"},{"comarca":"Cruzeiro do Sul","varas":1,"confidence":"média"},{"comarca":"Epitaciolândia","varas":1,"confidence":"baixa"},{"comarca":"Rolim de Moura","varas":1,"confidence":"média"},{"comarca":"Pimenta Bueno","varas":1,"confidence":"média"},{"comarca":"Jaru","varas":1,"confidence":"média"},{"comarca":"Colorado D'Oeste","varas":1,"confidence":"baixa"},{"comarca":"Sena Madureira","varas":1,"confidence":"baixa"},{"comarca":"Ouro Preto do Oeste","varas":1,"confidence":"média"},{"comarca":"Feijó","varas":1,"confidence":"baixa"},{"comarca":"Buritis","varas":1,"confidence":"baixa"},{"comarca":"Plácido de Castro","varas":1,"confidence":"baixa"},{"comarca":"Machadinho D'Oeste","varas":1,"confidence":"baixa"},{"comarca":"São Miguel do Guaporé","varas":1,"confidence":"baixa"}]},"TRT-15":{"nome":"São Paulo - Interior (Campinas)","comarcas":[{"comarca":"Campinas","varas":12,"confidence":"alta"},{"comarca":"Ribeirão Preto","varas":6,"confidence":"alta"},{"comarca":"Jundiaí","varas":5,"confidence":"alta"},{"comarca":"São José dos Campos","varas":5,"confidence":"alta"},{"comarca":"Bauru","varas":4,"confidence":"alta"},{"comarca":"São José do Rio Preto","varas":4,"confidence":"alta"},{"comarca":"Sorocaba","varas":4,"confidence":"alta"},{"comarca":"Araçatuba","varas":3,"confidence":"alta"},{"comarca":"Araraquara","varas":3,"confidence":"alta"},{"comarca":"Piracicaba","varas":3,"confidence":"alta"},{"comarca":"Americana","varas":2,"confidence":"alta"},{"comarca":"Assis","varas":2,"confidence":"alta"},{"comarca":"Catanduva","varas":2,"confidence":"alta"},{"comarca":"Franca","varas":2,"confidence":"alta"},{"comarca":"Jaboticabal","varas":2,"confidence":"alta"},{"comarca":"Jacareí","varas":2,"confidence":"alta"},{"comarca":"Jaú","varas":2,"confidence":"alta"},{"comarca":"Lençóis Paulista","varas":2,"confidence":"alta"},{"comarca":"Limeira","varas":2,"confidence":"alta"},{"comarca":"Marília","varas":2,"confidence":"alta"},{"comarca":"Paulínia","varas":2,"confidence":"alta"},{"comarca":"Presidente Prudente","varas":2,"confidence":"alta"},{"comarca":"São Carlos","varas":2,"confidence":"alta"},{"comarca":"Sertãozinho","varas":2,"confidence":"alta"},{"comarca":"Taubaté","varas":2,"confidence":"alta"},{"comarca":"Adamantina","varas":1,"confidence":"alta"},{"comarca":"Amparo","varas":1,"confidence":"alta"},{"comarca":"Andradina","varas":1,"confidence":"alta"},{"comarca":"Aparecida","varas":1,"confidence":"alta"},{"comarca":"Araras","varas":1,"confidence":"alta"},{"comarca":"Atibaia","varas":1,"confidence":"alta"},{"comarca":"Avaré","varas":1,"confidence":"alta"},{"comarca":"Barretos","varas":1,"confidence":"alta"},{"comarca":"Batatais","varas":1,"confidence":"alta"},{"comarca":"Bebedouro","varas":1,"confidence":"alta"},{"comarca":"Birigui","varas":1,"confidence":"alta"},{"comarca":"Botucatu","varas":1,"confidence":"alta"},{"comarca":"Bragança Paulista","varas":1,"confidence":"alta"},{"comarca":"Caçapava","varas":1,"confidence":"alta"},{"comarca":"Cajuru","varas":1,"confidence":"alta"},{"comarca":"Campo Limpo Paulista","varas":1,"confidence":"alta"},{"comarca":"Capão Bonito","varas":1,"confidence":"alta"},{"comarca":"Capivari","varas":1,"confidence":"alta"},{"comarca":"Caraguatatuba","varas":1,"confidence":"alta"},{"comarca":"Cravinhos","varas":1,"confidence":"alta"},{"comarca":"Cruzeiro","varas":1,"confidence":"alta"},{"comarca":"Dracena","varas":1,"confidence":"alta"},{"comarca":"Fernandópolis","varas":1,"confidence":"alta"},{"comarca":"Garça","varas":1,"confidence":"alta"},{"comarca":"Guaratinguetá","varas":1,"confidence":"alta"},{"comarca":"Hortolândia","varas":1,"confidence":"alta"},{"comarca":"Indaiatuba","varas":1,"confidence":"alta"},{"comarca":"Itanhaém","varas":1,"confidence":"alta"},{"comarca":"Itapetininga","varas":1,"confidence":"alta"},{"comarca":"Itapeva","varas":1,"confidence":"alta"},{"comarca":"Itapira","varas":1,"confidence":"alta"},{"comarca":"Itápolis","varas":1,"confidence":"alta"},{"comarca":"Itararé","varas":1,"confidence":"alta"},{"comarca":"Itatiba","varas":1,"confidence":"alta"},{"comarca":"Itu","varas":1,"confidence":"alta"},{"comarca":"Ituverava","varas":1,"confidence":"alta"},{"comarca":"Jales","varas":1,"confidence":"alta"},{"comarca":"José Bonifácio","varas":1,"confidence":"alta"},{"comarca":"Leme","varas":1,"confidence":"alta"},{"comarca":"Lins","varas":1,"confidence":"alta"},{"comarca":"Lorena","varas":1,"confidence":"alta"},{"comarca":"Matão","varas":1,"confidence":"alta"},{"comarca":"Mococa","varas":1,"confidence":"alta"},{"comarca":"Mogi Guaçu","varas":1,"confidence":"alta"},{"comarca":"Mogi Mirim","varas":1,"confidence":"alta"},{"comarca":"Olímpia","varas":1,"confidence":"alta"},{"comarca":"Orlândia","varas":1,"confidence":"alta"},{"comarca":"Ourinhos","varas":1,"confidence":"alta"},{"comarca":"Pederneiras","varas":1,"confidence":"alta"},{"comarca":"Penápolis","varas":1,"confidence":"alta"},{"comarca":"Piedade","varas":1,"confidence":"alta"},{"comarca":"Pindamonhangaba","varas":1,"confidence":"alta"},{"comarca":"Pirassununga","varas":1,"confidence":"alta"},{"comarca":"Porto Ferreira","varas":1,"confidence":"alta"},{"comarca":"Presidente Venceslau","varas":1,"confidence":"alta"},{"comarca":"Registro","varas":1,"confidence":"alta"},{"comarca":"Rio Claro","varas":1,"confidence":"alta"},{"comarca":"Salto","varas":1,"confidence":"alta"},{"comarca":"Santa Bárbara D'Oeste","varas":1,"confidence":"alta"},{"comarca":"Santa Cruz do Rio Pardo","varas":1,"confidence":"alta"},{"comarca":"São João da Boa Vista","varas":1,"confidence":"alta"},{"comarca":"São Joaquim da Barra","varas":1,"confidence":"alta"},{"comarca":"São José do Rio Pardo","varas":1,"confidence":"alta"},{"comarca":"São Roque","varas":1,"confidence":"alta"},{"comarca":"São Sebastião","varas":1,"confidence":"alta"},{"comarca":"Sumaré","varas":1,"confidence":"alta"},{"comarca":"Tanabi","varas":1,"confidence":"alta"},{"comarca":"Taquaritinga","varas":1,"confidence":"alta"},{"comarca":"Tatuí","varas":1,"confidence":"alta"},{"comarca":"Teodoro Sampaio","varas":1,"confidence":"alta"},{"comarca":"Tietê","varas":1,"confidence":"alta"},{"comarca":"Tupã","varas":1,"confidence":"alta"},{"comarca":"Ubatuba","varas":1,"confidence":"alta"},{"comarca":"Votuporanga","varas":1,"confidence":"alta"}]},"TRT-16":{"nome":"Maranhão","comarcas":[{"comarca":"São Luís","varas":7,"confidence":"alta"},{"comarca":"Imperatriz","varas":2,"confidence":"alta"},{"comarca":"Açailândia","varas":1,"confidence":"alta"},{"comarca":"Bacabal","varas":1,"confidence":"alta"},{"comarca":"Balsas","varas":1,"confidence":"alta"},{"comarca":"Barra do Corda","varas":1,"confidence":"alta"},{"comarca":"Barreirinhas","varas":1,"confidence":"alta"},{"comarca":"Caxias","varas":1,"confidence":"alta"},{"comarca":"Chapadinha","varas":1,"confidence":"alta"},{"comarca":"Estreito","varas":1,"confidence":"alta"},{"comarca":"Pedreiras","varas":1,"confidence":"alta"},{"comarca":"Pinheiro","varas":1,"confidence":"alta"},{"comarca":"Presidente Dutra","varas":1,"confidence":"alta"},{"comarca":"São João dos Patos","varas":1,"confidence":"alta"},{"comarca":"Santa Inês","varas":1,"confidence":"alta"},{"comarca":"Timon","varas":1,"confidence":"alta"}]},"TRT-17":{"nome":"Espírito Santo","comarcas":[{"comarca":"Vitória","varas":15,"confidence":"alta"},{"comarca":"Cachoeiro de Itapemirim","varas":2,"confidence":"alta"},{"comarca":"Aracruz","varas":1,"confidence":"alta"},{"comarca":"Colatina","varas":1,"confidence":"alta"},{"comarca":"Guarapari","varas":1,"confidence":"alta"},{"comarca":"Linhares","varas":1,"confidence":"alta"},{"comarca":"Nova Venécia","varas":1,"confidence":"alta"},{"comarca":"São Mateus","varas":1,"confidence":"alta"},{"comarca":"Venda Nova do Imigrante","varas":1,"confidence":"alta"}]},"TRT-18":{"nome":"Goiás","comarcas":[{"comarca":"Goiânia","varas":18,"confidence":"alta"},{"comarca":"Anápolis","varas":2,"confidence":"alta"},{"comarca":"Águas Lindas de Goiás","varas":1,"confidence":"baixa"},{"comarca":"Aparecida de Goiânia","varas":1,"confidence":"baixa"},{"comarca":"Caldas Novas","varas":1,"confidence":"baixa"},{"comarca":"Catalão","varas":1,"confidence":"baixa"},{"comarca":"Ceres","varas":1,"confidence":"baixa"},{"comarca":"Formosa","varas":1,"confidence":"baixa"},{"comarca":"Goianésia","varas":1,"confidence":"baixa"},{"comarca":"Goiás","varas":1,"confidence":"baixa"},{"comarca":"Goiatuba","varas":1,"confidence":"baixa"},{"comarca":"Inhumas","varas":1,"confidence":"baixa"},{"comarca":"Itumbiara","varas":1,"confidence":"baixa"},{"comarca":"Jataí","varas":1,"confidence":"baixa"},{"comarca":"Luziânia","varas":1,"confidence":"baixa"},{"comarca":"Mineiros","varas":1,"confidence":"baixa"},{"comarca":"Palmeiras de Goiás","varas":1,"confidence":"baixa"},{"comarca":"Quirinópolis","varas":1,"confidence":"baixa"},{"comarca":"Rio Verde","varas":1,"confidence":"baixa"},{"comarca":"São Luís de Montes Belos","varas":1,"confidence":"baixa"},{"comarca":"Uruaçu","varas":1,"confidence":"baixa"},{"comarca":"Valparaíso de Goiás","varas":1,"confidence":"baixa"}]},"TRT-19":{"nome":"Alagoas","comarcas":[{"comarca":"Maceió","varas":11,"confidence":"alta"},{"comarca":"Arapiraca","varas":2,"confidence":"alta"},{"comarca":"São Miguel dos Campos","varas":2,"confidence":"alta"},{"comarca":"Atalaia","varas":1,"confidence":"alta"},{"comarca":"Porto Calvo","varas":1,"confidence":"alta"},{"comarca":"São Luiz do Quitunde","varas":1,"confidence":"alta"},{"comarca":"União dos Palmares","varas":1,"confidence":"alta"},{"comarca":"Palmeira dos Índios","varas":1,"confidence":"alta"},{"comarca":"Penedo","varas":1,"confidence":"alta"},{"comarca":"Santana do Ipanema","varas":1,"confidence":"alta"}]},"TRT-20":{"nome":"Sergipe","comarcas":[{"comarca":"Aracaju","varas":9,"confidence":"alta"},{"comarca":"Maruim","varas":2,"confidence":"alta"},{"comarca":"Estância","varas":1,"confidence":"alta"},{"comarca":"Itabaiana","varas":1,"confidence":"alta"},{"comarca":"Lagarto","varas":1,"confidence":"alta"},{"comarca":"Nossa Senhora da Glória","varas":1,"confidence":"alta"},{"comarca":"Propriá","varas":1,"confidence":"alta"}]},"TRT-21":{"nome":"Rio Grande do Norte","comarcas":[{"comarca":"Natal","varas":13,"confidence":"alta"},{"comarca":"Mossoró","varas":4,"confidence":"alta"},{"comarca":"Assu","varas":1,"confidence":"alta"},{"comarca":"Caicó","varas":1,"confidence":"alta"},{"comarca":"Ceará-Mirim","varas":1,"confidence":"alta"},{"comarca":"Currais Novos","varas":1,"confidence":"alta"},{"comarca":"Goianinha","varas":1,"confidence":"alta"},{"comarca":"Macau","varas":1,"confidence":"alta"}]},"TRT-22":{"nome":"Piauí","comarcas":[{"comarca":"Teresina","varas":6,"confidence":"alta"},{"comarca":"Bom Jesus","varas":1,"confidence":"alta"},{"comarca":"Floriano","varas":1,"confidence":"alta"},{"comarca":"Oeiras","varas":1,"confidence":"alta"},{"comarca":"Parnaíba","varas":1,"confidence":"alta"},{"comarca":"Picos","varas":1,"confidence":"alta"},{"comarca":"Piripiri","varas":1,"confidence":"alta"},{"comarca":"São Raimundo Nonato","varas":1,"confidence":"alta"},{"comarca":"Valença do Piauí","varas":1,"confidence":"alta"}]},"TRT-23":{"nome":"Mato Grosso","comarcas":[{"comarca":"Cuiabá","varas":9,"confidence":"alta"},{"comarca":"Rondonópolis","varas":3,"confidence":"alta"},{"comarca":"Várzea Grande","varas":1,"confidence":"alta"},{"comarca":"Água Boa","varas":1,"confidence":"baixa"},{"comarca":"Barra do Garças","varas":1,"confidence":"baixa"},{"comarca":"Confresa","varas":1,"confidence":"baixa"},{"comarca":"Jaciara","varas":1,"confidence":"baixa"},{"comarca":"Mirassol D'Oeste","varas":1,"confidence":"baixa"},{"comarca":"Pontes e Lacerda","varas":1,"confidence":"baixa"},{"comarca":"Sinop","varas":1,"confidence":"baixa"},{"comarca":"Alto Araguaia","varas":1,"confidence":"baixa"},{"comarca":"Cáceres","varas":1,"confidence":"baixa"},{"comarca":"Juína","varas":1,"confidence":"baixa"},{"comarca":"Nova Mutum","varas":1,"confidence":"baixa"},{"comarca":"Primavera do Leste","varas":1,"confidence":"baixa"},{"comarca":"Sorriso","varas":1,"confidence":"baixa"},{"comarca":"Alta Floresta","varas":1,"confidence":"baixa"},{"comarca":"Campo Novo do Parecis","varas":1,"confidence":"baixa"},{"comarca":"Diamantino","varas":1,"confidence":"baixa"},{"comarca":"Lucas do Rio Verde","varas":1,"confidence":"baixa"},{"comarca":"Peixoto de Azevedo","varas":1,"confidence":"baixa"},{"comarca":"Tangará da Serra","varas":1,"confidence":"baixa"}]},"TRT-24":{"nome":"Mato Grosso do Sul","comarcas":[{"comarca":"Campo Grande","varas":7,"confidence":"alta"},{"comarca":"Dourados","varas":2,"confidence":"alta"},{"comarca":"Amambai","varas":1,"confidence":"baixa"},{"comarca":"Aparecida do Taboado","varas":1,"confidence":"baixa"},{"comarca":"Aquidauana","varas":1,"confidence":"baixa"},{"comarca":"Bataguassu","varas":1,"confidence":"baixa"},{"comarca":"Caarapó","varas":1,"confidence":"baixa"},{"comarca":"Cassilândia","varas":1,"confidence":"baixa"},{"comarca":"Chapadão do Sul","varas":1,"confidence":"baixa"},{"comarca":"Corumbá","varas":1,"confidence":"baixa"},{"comarca":"Costa Rica","varas":1,"confidence":"baixa"},{"comarca":"Coxim","varas":1,"confidence":"baixa"},{"comarca":"Fátima do Sul","varas":1,"confidence":"baixa"},{"comarca":"Jardim","varas":1,"confidence":"baixa"},{"comarca":"Maracaju","varas":1,"confidence":"baixa"},{"comarca":"Mundo Novo","varas":1,"confidence":"baixa"},{"comarca":"Naviraí","varas":1,"confidence":"baixa"},{"comarca":"Nova Andradina","varas":1,"confidence":"baixa"},{"comarca":"Paranaíba","varas":1,"confidence":"baixa"},{"comarca":"Ponta Porã","varas":1,"confidence":"baixa"},{"comarca":"Ribas do Rio Pardo","varas":1,"confidence":"baixa"},{"comarca":"Rio Brilhante","varas":1,"confidence":"baixa"},{"comarca":"São Gabriel do Oeste","varas":1,"confidence":"baixa"},{"comarca":"Sidrolândia","varas":1,"confidence":"baixa"},{"comarca":"Três Lagoas","varas":1,"confidence":"baixa"}]}}</script>
 <script>
 (function(){
 "use strict";
@@ -638,6 +663,23 @@ var FB={
   deleteEquipe:function(email){return this.db.collection("equipe").doc(String(email).toLowerCase()).delete();},
   updateAudiencia:function(id,patch){return this.db.collection("audiencias").doc(id).update(patch);},
   watchAcordos:function(ok,err){var me=this;return this.db.collection("acordos").onSnapshot(function(s){ok(me._map(s));},err);},
+  /* Varas e magistrados: base própria do canal, separada do app antigo */
+  watchMagistrados:function(ok,err){var me=this;return this.db.collection("magistrados").onSnapshot(function(s){ok(me._map(s));},err);},
+  addMagistrado:function(d){return this.db.collection("magistrados").add(d).then(function(r){return r.id;});},
+  updateMagistrado:function(id,patch){return this.db.collection("magistrados").doc(id).update(patch);},
+  delMagistrado:function(id){return this.db.collection("magistrados").doc(id).delete();},
+  lerJuizes:function(){var me=this;return this.db.collection("juizes").get().then(function(s){return me._map(s);});},
+  importMagistrados:function(docs){
+    var db=this.db,chain=Promise.resolve();
+    for(var i=0;i<docs.length;i+=200){
+      (function(parte){chain=chain.then(function(){
+        var b=db.batch();
+        parte.forEach(function(d){var x=Object.assign({},d);var id=x.id;delete x.id;b.set(db.collection("magistrados").doc(id),x);});
+        return b.commit();
+      });})(docs.slice(i,i+200));
+    }
+    return chain.then(function(){return docs.length;});
+  },
   updateAcordo:function(id,patch){return this.db.collection("acordos").doc(id).update(patch);},
   _cfgOut:function(c){var o=JSON.parse(JSON.stringify(c||{}));if(o.regras)["conv","aval"].forEach(function(k){if(o.regras[k])o.regras[k]=o.regras[k].map(function(t){return Array.isArray(t)?{q:t[0],v:t[1]}:t;});});return o;},
   _cfgIn:function(c){if(!c)return c;var o=JSON.parse(JSON.stringify(c));if(o.regras)["conv","aval"].forEach(function(k){if(o.regras[k])o.regras[k]=o.regras[k].map(function(t){return Array.isArray(t)?t:[t.q,t.v];});});return o;},
@@ -787,6 +829,16 @@ var Demo=(function(){
     a("p-ana","Ana Paula",2,"Avaliador exemplo");
     var w=null;
   })();
+  var magD=[
+    {id:"mg1",nome:"OLGA VISHNEVSKY FORTES",trt:"TRT-2",forum:"São Paulo (Zona Sul)",numero:7,
+     pericia:"depois",honorariosAta:"nao",guiasAlvara:"sim",
+     pontualidade:[{data:"2026-09-03",marcada:"09:10",iniciada:"10:22",obs:"atrasada"}],
+     comentarios:[{autor:"Jorge Onishi",data:"2026-09-03",texto:"Abre pouca oportunidade para justificar valores de acordo.",_ts:1789270466401}]},
+    {id:"mg2",nome:"PAULO SERGIO DE ALMEIDA",trt:"TRT-2",forum:"São Paulo (Fórum Ruy Barbosa)",numero:25,
+     pericia:"antes",honorariosAta:"sim",guiasAlvara:"varia",
+     pontualidade:[{data:"2026-11-10",marcada:"14:00",iniciada:"14:05",obs:""},{data:"2026-11-24",marcada:"09:00",iniciada:"08:58",obs:""}],
+     comentarios:[]}
+  ];
   function snap(){return JSON.parse(JSON.stringify(pedidos));}
   function notify(){subs.slice().forEach(function(s){s.fire();});}
   function sub(fire){var s={fire:fire};subs.push(s);setTimeout(fire,0);return function(){var i=subs.indexOf(s);if(i>=0)subs.splice(i,1);};}
@@ -799,6 +851,10 @@ var Demo=(function(){
     saveEquipe:function(email,adv,papel){equipe=equipe.filter(function(x){return x.id!==email;});equipe.push({id:email,email:email,adv:adv,papel:papel||"audiencia"});notify();return Promise.resolve();},
     updateAudiencia:function(id,patch){agenda.forEach(function(a){if(a.id===id)Object.assign(a,patch);});notify();return Promise.resolve();},
     watchAcordos:function(ok){return sub(function(){ok(JSON.parse(JSON.stringify(acordos)));});},
+    watchMagistrados:function(ok){return sub(function(){ok(JSON.parse(JSON.stringify(magD)));});},
+    addMagistrado:function(d){var id=nid();magD.push(Object.assign({id:id},d));notify();return Promise.resolve(id);},
+    updateMagistrado:function(id,patch){magD.forEach(function(x){if(x.id===id)Object.assign(x,patch);});notify();return Promise.resolve();},
+    delMagistrado:function(id){magD=magD.filter(function(x){return x.id!==id;});notify();return Promise.resolve();},
     updateAcordo:function(id,patch){acordos.forEach(function(a){if(a.id!==id)return;Object.keys(patch).forEach(function(k){var p=k.split("."),c=a;for(var i=0;i<p.length-1;i++){c[p[i]]=c[p[i]]||{};c=c[p[i]];}c[p[p.length-1]]=patch[k];});});notify();return Promise.resolve();},
     importAcordos:function(rows,semanas){acordos=acordos.filter(function(a){return semanas.indexOf(a.semana)<0;}).concat(rows);notify();return Promise.resolve(rows.length);},
     watchMetasCfg:function(ok){return sub(function(){ok(mtCfgD?JSON.parse(JSON.stringify(mtCfgD)):null);});},
@@ -840,7 +896,7 @@ var PERSONAS={
   lider:{uid:"u-ld",email:CFG.LIDERES[0],nome:"Liderança (exemplo)"},
   acordos:{uid:"u-ac",email:"acordos@exemplo.local",nome:"Gabriela (exemplo)"}
 };
-var S={agVerCanc:false,mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
+var S={mag:[],magLoaded:false,magErr:"",magSelId:null,magPend:false,magFil:{q:"",trt:"",tend:""},unsubMag:null,agVerCanc:false,mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
   fil:{tipo:"",status:"abertos",urg:"",autor:"",q:""},filMeus:"todos",editId:null,draft:null,cards:{},unsub:null,err:"",
   per:{modo:"semana",ref:dateKey0(),ini:"",fim:""},relBar:null,listBox:null,statsBox:null,chipsBox:null,countBox:null,autorSel:null,autorSig:"",signupNome:"",draftT:null};
 
@@ -1051,6 +1107,7 @@ function tabsDef(){
     t.push(["painel","Painel",S.pedidos.filter(function(p){return p.status==="novo";}).length]);
     t.push(["agenda","Agenda da equipe",0]);
     t.push(["metas","Metas",0]);
+    t.push(["varas","Varas e magistrados",0]);
     t.push(["relatorio","Erros e sugestões",0]);
     t.push(["novo","Novo pedido",0]);
     t.push(["impagenda","Importar agenda",0]);
@@ -1058,6 +1115,7 @@ function tabsDef(){
   }else{
     if(S.papel==="acordos")t.push(["acordos","Acordos",0]);else t.push(["agenda","Minha agenda",0]);
     if(S.advNome)t.push(["minhasmetas","Minhas metas",0]);
+    t.push(["varas","Varas e magistrados",0]);
     t.push(["novo",S.editId?"Editar pedido":"Novo pedido",0]);
     t.push(["meus","Meus pedidos",S.pedidos.filter(isUnread).length]);
   }
@@ -1069,14 +1127,16 @@ var NAV_ICON={
   acordos:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 14l2 2 4-4"/>',
   metas:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   relatorio:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  varas:'<path d="M12 5.6V20M8.5 20h7M4.6 8.6h14.8M4.6 8.6 2.3 13.4a2.6 2.6 0 0 0 4.6 0zM19.4 8.6l-2.3 4.8a2.6 2.6 0 0 0 4.6 0z"/><circle cx="12" cy="5" r="1.3"/>',
   novo:'<path d="M12 5v14M5 12h14"/>',
   meus:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
   impagenda:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
   backup:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/>'
 };
 NAV_ICON.minhasmetas=NAV_ICON.metas;
-var NAV_GRUPO={painel:"Acompanhamento",agenda:"Acompanhamento",acordos:"Acompanhamento",metas:"Acompanhamento",relatorio:"Acompanhamento",novo:"Pedidos",meus:"Pedidos",impagenda:"Administração",backup:"Administração"};
+var NAV_GRUPO={painel:"Acompanhamento",agenda:"Acompanhamento",acordos:"Acompanhamento",metas:"Acompanhamento",varas:"Acompanhamento",relatorio:"Acompanhamento",novo:"Pedidos",meus:"Pedidos",impagenda:"Administração",backup:"Administração"};
 function navGrupo(id){
+  if(id==="varas"&&!S.isLider)return "Consulta";
   if(!S.isLider&&(id==="agenda"||id==="acordos"||id==="minhasmetas"))return "Meu trabalho";
   return NAV_GRUPO[id]||"";
 }
@@ -1106,7 +1166,7 @@ function go(tab){
   S.tab=tab;S.cards={};S.listBox=null;S.statsBox=null;S.chipsBox=null;S.countBox=null;S.autorSel=null;S.autorSig="";
   renderTabs();
   var v=$("#view");clear(v);
-  ({novo:viewNovo,meus:viewMeus,painel:viewPainel,backup:viewBackup,relatorio:viewRelatorio,agenda:viewAgenda,acordos:viewAcordos,metas:viewMetas,minhasmetas:viewMetas,impagenda:viewImpAgenda})[tab](v);
+  ({varas:viewVaras,novo:viewNovo,meus:viewMeus,painel:viewPainel,backup:viewBackup,relatorio:viewRelatorio,agenda:viewAgenda,acordos:viewAcordos,metas:viewMetas,minhasmetas:viewMetas,impagenda:viewImpAgenda})[tab](v);
   if(tab==="meus"||tab==="painel")refreshView();
 }
 function refreshView(){
@@ -1117,6 +1177,7 @@ function refreshView(){
   if(S.tab==="agenda")renderAgenda();
   if(S.tab==="acordos")renderAcordosSeguro();
   if(S.tab==="impagenda")renderEquipeLista();
+  if(S.tab==="varas")renderVarasSeguro();
 }
 
 /* ====================== Lista de pedidos ====================== */
@@ -1783,6 +1844,7 @@ function startAgenda(){
     S.agErr=(e&&e.code==="permission-denied")?"Sem permissão para ler a agenda. Confira se as regras do Firestore da agenda foram publicadas e se a sua conta foi vinculada pela liderança.":errMsg(e);
     if(S.tab==="agenda")renderAgenda();
   };
+  startMagistrados(tok);
   if(S.isLider){
     S.unsubAg=Store.watchAgendaAll(onData,onErr);
     startAcordos(tok);
@@ -3511,6 +3573,395 @@ function prepararLogoRelatorio(){
     };
     if(im.complete&&im.naturalWidth)pinta();else im.addEventListener("load",pinta);
   }catch(e){}
+}
+
+/* ====================== Varas e magistrados ======================
+   Perfil de conduta de cada magistrado(a) por vara: perícia, honorários
+   sucumbenciais em ata, liberação de guias, pontualidade e comentários.
+   Base própria do canal (coleção "magistrados"), iniciada com uma cópia
+   única dos perfis do app Registro de Varas e Magistrados. */
+var TRT_DATA={};
+try{TRT_DATA=JSON.parse(document.getElementById("trt-data").textContent);}catch(e){TRT_DATA={};}
+function trtsOrdenados(){
+  return Object.keys(TRT_DATA).sort(function(a,b){return Number(a.split("-")[1])-Number(b.split("-")[1]);});
+}
+function comarcasDe(trt){var t=TRT_DATA[trt];return t&&t.comarcas?t.comarcas.slice():[];}
+function varasDe(trt,comarca){
+  var c=comarcasDe(trt).filter(function(x){return x.comarca===comarca;})[0];
+  return c?c.varas:null;
+}
+function ordinalVara(n){return n==="unica"||n===""||n==null?(n==="unica"?"Vara Única":""):n+"ª Vara";}
+function varaResumo(m){
+  if(!m.trt||!m.forum||m.numero===""||m.numero==null)return "Sem vara cadastrada";
+  return [m.forum,ordinalVara(m.numero),m.trt].filter(Boolean).join(" · ");
+}
+var MAG_OPC={
+  pericia:{titulo:"Perícia",opc:[["antes","Antes da instrução"],["depois","Após a instrução"],["","Não observado"]]},
+  honorariosAta:{titulo:"Honorários sucumbenciais em acordo, via ata",opc:[["sim","Autoriza"],["nao","Não autoriza"],["varia","Depende do caso"],["","Não observado"]]},
+  guiasAlvara:{titulo:"Liberação de guias (FGTS e S.D.) por alvará em ata",opc:[["sim","Libera em ata"],["nao","Não libera em ata"],["varia","Depende do caso"],["","Não observado"]]}
+};
+function magOpcLabel(campo,v){
+  var o=MAG_OPC[campo].opc;
+  for(var i=0;i<o.length;i++)if(o[i][0]===(v||""))return o[i][1];
+  return "Não observado";
+}
+function minutosEntre(marcada,iniciada){
+  if(!marcada||!iniciada)return null;
+  var a=String(marcada).split(":").map(Number),b=String(iniciada).split(":").map(Number);
+  if(a.length<2||b.length<2||a.some(isNaN)||b.some(isNaN))return null;
+  return (b[0]*60+b[1])-(a[0]*60+a[1]);
+}
+function classePont(dif){
+  if(dif===null)return "indefinido";
+  if(dif<=0)return "adiantado";
+  if(dif<=10)return "pontual";
+  return "atrasado";
+}
+var PONT_LABEL={adiantado:"Adiantado",pontual:"Pontual",atrasado:"Atrasado",indefinido:"Sem registros"};
+function tendenciaDe(m){
+  var logs=(m.pontualidade||[]).filter(function(l){return l.marcada&&l.iniciada;});
+  if(!logs.length)return "indefinido";
+  var c={adiantado:0,pontual:0,atrasado:0};
+  logs.forEach(function(l){c[classePont(minutosEntre(l.marcada,l.iniciada))]++;});
+  var melhor="indefinido",n=-1;
+  ["atrasado","pontual","adiantado"].forEach(function(k){if(c[k]>n){n=c[k];melhor=k;}});
+  return melhor;
+}
+function magBusca(m,q){
+  if(!q)return true;q=norm(q);
+  var nomeTrt=(TRT_DATA[m.trt]&&TRT_DATA[m.trt].nome)||"";
+  return norm(m.nome).indexOf(q)>-1||norm(m.forum).indexOf(q)>-1||norm(m.trt).indexOf(q)>-1||
+         norm(nomeTrt).indexOf(q)>-1||norm(String(m.numero)).indexOf(q)>-1;
+}
+function magSel(id,label,valor,opcoes,onchange,desab){
+  var s=h("select",{id:id,onchange:onchange,disabled:desab?true:false});
+  opcoes.forEach(function(o){
+    var op=h("option",{value:o[0],text:o[1]});
+    if(String(o[0])===String(valor==null?"":valor))op.selected=true;
+    s.appendChild(op);
+  });
+  return h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:id,text:label}),s);
+}
+function opcoesTrt(){
+  return [["","Selecione o TRT…"]].concat(trtsOrdenados().map(function(k){return [k,k+" — "+TRT_DATA[k].nome];}));
+}
+function opcoesComarca(trt){
+  if(!trt)return [["","Escolha o TRT primeiro"]];
+  return [["","Selecione a comarca ou fórum…"]].concat(comarcasDe(trt).map(function(c){
+    return [c.comarca,c.comarca+(c.varas===1?" (Vara Única)":" ("+c.varas+" varas)")];
+  }));
+}
+function opcoesVara(trt,comarca){
+  var n=varasDe(trt,comarca);
+  if(!n)return [["","Escolha a comarca primeiro"]];
+  if(n===1)return [["unica","Vara Única"]];
+  var o=[["","Selecione a vara…"]];
+  for(var i=1;i<=n;i++)o.push([String(i),i+"ª Vara"]);
+  return o;
+}
+
+/* ---------- leitura dos dados ---------- */
+function startMagistrados(tok){
+  if(S.unsubMag){try{S.unsubMag();}catch(e){}S.unsubMag=null;}
+  S.magLoaded=false;S.magErr="";
+  S.unsubMag=Store.watchMagistrados(function(l){
+    if(tok!==S.agTok)return;
+    S.mag=l;S.magLoaded=true;S.magErr="";
+    if(S.magSelId&&!l.some(function(m){return m.id===S.magSelId;}))S.magSelId=null;
+    if(S.tab==="varas")renderVarasSeguro();
+  },function(e){
+    if(tok!==S.agTok)return;
+    S.magLoaded=true;
+    S.magErr=(e&&e.code==="permission-denied")
+      ?"Sem permissão para ler os perfis dos magistrados. Confira se as regras do Firestore da coleção magistrados foram publicadas."
+      :errMsg(e)||"Não foi possível carregar os perfis.";
+    if(S.tab==="varas")renderVaras();
+  });
+}
+function magAtual(){
+  for(var i=0;i<S.mag.length;i++)if(S.mag[i].id===S.magSelId)return S.mag[i];
+  return null;
+}
+function magPatch(patch,aviso){
+  var m=magAtual();if(!m)return;
+  patch.atualizadoEm=new Date().toISOString();
+  Store.updateMagistrado(m.id,patch).then(function(){if(aviso)toast(aviso);})
+    .catch(function(e){toast(errMsg(e)||"Não foi possível salvar.");});
+}
+
+/* ---------- tela ---------- */
+function viewVaras(root){
+  var box=h("div",{id:"mag-box"});
+  box.addEventListener("focusout",function(){
+    if(!S.magPend)return;
+    setTimeout(function(){
+      var ae=document.activeElement;
+      if(ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;
+      S.magPend=false;renderVaras();
+    },200);
+  });
+  root.appendChild(box);
+  renderVaras();
+}
+function renderVarasSeguro(){
+  var box=$("#mag-box");if(!box)return;
+  var ae=document.activeElement;
+  if(ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){S.magPend=true;return;}
+  renderVaras();
+}
+function renderVaras(){
+  var box=$("#mag-box");if(!box)return;clear(box);S.magPend=false;
+  if(S.magErr){box.appendChild(h("div",{class:"banner err",role:"alert"},h("span",{text:S.magErr})));return;}
+  if(!S.magLoaded){box.appendChild(h("p",{class:"muted",text:"Carregando perfis…"}));return;}
+  if(S.magSelId&&magAtual())renderMagFicha(box);else renderMagLista(box);
+}
+
+function renderMagLista(box){
+  var F=S.magFil;
+  var filtros=h("div",{class:"filters"},
+    h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"mg-busca",text:"Busca"}),
+      h("input",{type:"text",id:"mg-busca",value:F.q,placeholder:"Nome, vara, comarca ou TRT",oninput:function(){F.q=this.value;renderMagContagem();}})),
+    magSel("mg-trt","TRT",F.trt,[["","Todos"]].concat(trtsOrdenados().filter(function(k){
+      return S.mag.some(function(m){return m.trt===k;});
+    }).map(function(k){return [k,k];})),function(){F.trt=this.value;renderMagContagem();}),
+    magSel("mg-tend","Pontualidade",F.tend,[["","Todas"],["atrasado","Atrasado"],["pontual","Pontual"],["adiantado","Adiantado"],["indefinido","Sem registros"]],function(){F.tend=this.value;renderMagContagem();})
+  );
+  var tb=mkToolbar(h("div",{class:"ag-bar"},
+    h("button",{class:"btn primary sm",type:"button",text:"Novo magistrado",onclick:novoMagistrado}),
+    S.isLider?h("button",{class:"btn ghost sm",type:"button",text:"Importar do app antigo",onclick:importarJuizes}):null,
+    h("span",{class:"muted",text:S.mag.length+" perfil(is) cadastrado(s)"})));
+  tb.body.appendChild(filtros);
+  tb.marca((F.q?1:0)+(F.trt?1:0)+(F.tend?1:0));
+  box.appendChild(tb.el);
+
+  if(!S.mag.length){
+    var vazio=h("div",{class:"empty"},
+      h("p",{text:"Nenhum perfil de magistrado cadastrado ainda."}),
+      h("p",{class:"hint",text:"Cadastre pelo botão acima ou traga de uma vez os perfis do app Registro de Varas e Magistrados."}));
+    box.appendChild(vazio);
+    return;
+  }
+  box.appendChild(h("p",{class:"countline",id:"mg-cont"}));
+  box.appendChild(h("div",{id:"mg-lista"}));
+  renderMagContagem();
+}
+function magFiltrados(){
+  var F=S.magFil;
+  return S.mag.filter(function(m){
+    if(!magBusca(m,F.q))return false;
+    if(F.trt&&m.trt!==F.trt)return false;
+    if(F.tend&&tendenciaDe(m)!==F.tend)return false;
+    return true;
+  }).sort(function(a,b){return String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");});
+}
+function renderMagContagem(){
+  var cont=$("#mg-cont"),lista=$("#mg-lista");if(!lista)return;
+  var l=magFiltrados();
+  if(cont)cont.textContent=l.length+" magistrado(a)(s)"+(l.length!==S.mag.length?" de "+S.mag.length:"");
+  clear(lista);
+  if(!l.length){lista.appendChild(h("div",{class:"empty",text:"Nenhum perfil com esses filtros."}));return;}
+  l.forEach(function(m){
+    var t=tendenciaDe(m);
+    lista.appendChild(h("button",{class:"mag-card",type:"button",onclick:function(){S.magSelId=m.id;renderVaras();window.scrollTo(0,0);}},
+      h("span",{class:"mag-top"},
+        h("span",{class:"mag-nome",text:m.nome||"(sem nome)"}),
+        h("span",{class:"mag-tend "+t,text:PONT_LABEL[t]})),
+      h("span",{class:"mag-vara",text:varaResumo(m)}),
+      h("span",{class:"mag-badges"},
+        h("span",{class:"mag-b",text:"Perícia: "+magOpcLabel("pericia",m.pericia)}),
+        h("span",{class:"mag-b",text:"Honorários em ata: "+magOpcLabel("honorariosAta",m.honorariosAta)}),
+        h("span",{class:"mag-b",text:"Guias em ata: "+magOpcLabel("guiasAlvara",m.guiasAlvara)}),
+        (m.comentarios&&m.comentarios.length)?h("span",{class:"mag-b",text:m.comentarios.length+" comentário(s)"}):null)));
+  });
+}
+
+function novoMagistrado(){
+  var nome=h("input",{type:"text",id:"nm-nome",placeholder:"NOME DO(A) MAGISTRADO(A)"});
+  var selTrt=magSel("nm-trt","TRT","",opcoesTrt(),function(){
+    var box=$("#nm-wrap");if(!box)return;
+    atualizaCascata(box,this.value,"");
+  });
+  var selCom=magSel("nm-com","Comarca ou fórum","",opcoesComarca(""),function(){
+    var box=$("#nm-wrap");if(!box)return;
+    atualizaCascata(box,$("#nm-trt").value,this.value);
+  },true);
+  var selVar=magSel("nm-var","Vara","",opcoesVara("",""),null,true);
+  var corpo=h("div",{id:"nm-wrap"},
+    h("div",{class:"field"},h("label",{for:"nm-nome",text:"Nome"}),nome),
+    h("div",{class:"filters"},selTrt,selCom,selVar),
+    h("p",{class:"hint",text:"A vara pode ficar para depois: dá para completar na ficha."}));
+  modal(h("div",{class:"modal"},
+    h("h2",{text:"Novo magistrado"}),
+    corpo,
+    h("div",{class:"actions",style:"margin-top:18px"},
+      h("button",{class:"btn primary",type:"button",text:"Criar perfil",onclick:function(){
+        var n=String(nome.value||"").trim().toUpperCase();
+        if(!n){toast("O nome do(a) magistrado(a) é obrigatório.");nome.focus();return;}
+        var agora=new Date().toISOString(),nv=$("#nm-var").value;
+        Store.addMagistrado({
+          nome:n,trt:$("#nm-trt").value||"",forum:$("#nm-com").value||"",
+          numero:nv?(nv==="unica"?"unica":Number(nv)):"",
+          pericia:"",honorariosAta:"",guiasAlvara:"",pontualidade:[],comentarios:[],
+          criadoEm:agora,atualizadoEm:agora,criadoPor:S.perfil.nome||""
+        }).then(function(id){
+          fechaModal();S.magSelId=id||null;toast("Perfil criado.");renderVaras();
+        }).catch(function(e){toast(errMsg(e)||"Não foi possível criar o perfil.");});
+      }}),
+      h("button",{class:"btn ghost",type:"button",text:"Cancelar",onclick:function(){fechaModal();}}))));
+  setTimeout(function(){nome.focus();},60);
+}
+function atualizaCascata(box,trt,comarca){
+  var sc=box.querySelector("#nm-com"),sv=box.querySelector("#nm-var");
+  if(sc&&!comarca){
+    clear(sc);opcoesComarca(trt).forEach(function(o){sc.appendChild(h("option",{value:o[0],text:o[1]}));});
+    sc.disabled=!trt;
+  }
+  if(sv){
+    clear(sv);opcoesVara(trt,comarca).forEach(function(o){sv.appendChild(h("option",{value:o[0],text:o[1]}));});
+    sv.disabled=!comarca;
+  }
+}
+
+function renderMagFicha(box){
+  var m=magAtual(),t=tendenciaDe(m);
+  box.appendChild(h("div",{class:"mag-head"},
+    h("button",{class:"btn ghost sm",type:"button",text:"‹ Voltar à lista",onclick:function(){S.magSelId=null;renderVaras();}}),
+    h("span",{class:"mag-tend "+t,text:"Pontualidade: "+PONT_LABEL[t]}),
+    h("button",{class:"btn danger sm",type:"button",text:"Excluir perfil",onclick:function(){
+      confirmar("Excluir perfil","O perfil de "+(m.nome||"")+" sai do canal com tudo que foi registrado nele: pontualidade, comentários e observações. Não dá para desfazer.","Excluir").then(function(ok){
+        if(!ok)return;
+        Store.delMagistrado(m.id).then(function(){S.magSelId=null;toast("Perfil excluído.");renderVaras();})
+          .catch(function(e){toast(errMsg(e)||"Não foi possível excluir.");});
+      });
+    }})));
+
+  var nome=h("input",{type:"text",id:"mg-nome",value:m.nome||"",placeholder:"NOME DO(A) MAGISTRADO(A)"});
+  box.appendChild(h("div",{class:"mag-sec"},
+    h("div",{class:"field",style:"margin-bottom:10px"},h("label",{for:"mg-nome",text:"Nome"}),nome),
+    h("button",{class:"btn ghost sm",type:"button",text:"Salvar nome",onclick:function(){
+      var n=String(nome.value||"").trim().toUpperCase();
+      if(!n){toast("O nome não pode ficar vazio.");return;}
+      nome.value=n;magPatch({nome:n},"Nome salvo.");
+    }})));
+
+  /* vara vinculada */
+  var vTrt=magSel("mg-trt-e","TRT",m.trt||"",opcoesTrt(),function(){
+    var c=$("#mg-com-e"),v=$("#mg-var-e");
+    clear(c);opcoesComarca(this.value).forEach(function(o){c.appendChild(h("option",{value:o[0],text:o[1]}));});
+    c.disabled=!this.value;
+    clear(v);opcoesVara(this.value,"").forEach(function(o){v.appendChild(h("option",{value:o[0],text:o[1]}));});
+    v.disabled=true;
+  });
+  var vCom=magSel("mg-com-e","Comarca ou fórum",m.forum||"",opcoesComarca(m.trt||""),function(){
+    var v=$("#mg-var-e");
+    clear(v);opcoesVara($("#mg-trt-e").value,this.value).forEach(function(o){v.appendChild(h("option",{value:o[0],text:o[1]}));});
+    v.disabled=!this.value;
+  },!m.trt);
+  var vVar=magSel("mg-var-e","Vara",m.numero===""||m.numero==null?"":String(m.numero),opcoesVara(m.trt||"",m.forum||""),null,!m.forum);
+  box.appendChild(h("div",{class:"mag-sec"},
+    h("h3",{text:"Vara vinculada"}),
+    h("p",{class:"hint",style:"margin:0 0 12px",text:"Cada magistrado(a) fica em uma vara. Salvar substitui a vara atual."}),
+    h("div",{class:"filters"},vTrt,vCom,vVar),
+    h("button",{class:"btn ghost sm",style:"margin-top:12px",type:"button",text:"Salvar vara",onclick:function(){
+      var nv=$("#mg-var-e").value;
+      magPatch({trt:$("#mg-trt-e").value||"",forum:$("#mg-com-e").value||"",numero:nv?(nv==="unica"?"unica":Number(nv)):""},"Vara salva.");
+    }})));
+
+  /* escolhas */
+  Object.keys(MAG_OPC).forEach(function(campo){
+    var def=MAG_OPC[campo],atual=m[campo]||"";
+    var linha=h("div",{class:"chips",style:"margin-bottom:0"});
+    def.opc.forEach(function(o){
+      linha.appendChild(h("button",{class:"chip",type:"button","aria-pressed":atual===o[0]?"true":"false",text:o[1],
+        onclick:function(){var p={};p[campo]=o[0];magPatch(p,"Salvo.");}}));
+    });
+    box.appendChild(h("div",{class:"mag-sec"},h("h3",{text:def.titulo}),linha));
+  });
+
+  /* pontualidade */
+  var pont=(m.pontualidade||[]).slice().sort(function(a,b){return String(b.data||"").localeCompare(String(a.data||""));});
+  var lista=h("div",{class:"pont"});
+  if(!pont.length)lista.appendChild(h("p",{class:"muted",text:"Nenhum registro de pontualidade ainda."}));
+  pont.forEach(function(l){
+    var dif=minutosEntre(l.marcada,l.iniciada),cls=classePont(dif);
+    var txt=dif===null?"—":(dif>0?"+"+dif+" min":(dif<0?dif+" min":"no horário"));
+    lista.appendChild(h("div",{class:"pont-row"},
+      h("span",{class:"mono",text:fmtData(l.data)}),
+      h("span",{class:"mono",text:(l.marcada||"—")+" › "+(l.iniciada||"—")}),
+      h("span",{},h("span",{class:"mag-tend "+cls,text:txt}),l.obs?h("span",{class:"pont-obs",text:l.obs}):null),
+      h("button",{class:"linkbtn",type:"button",text:"remover",onclick:function(){
+        var novo=(m.pontualidade||[]).filter(function(x){return x!==l&&!(x.data===l.data&&x.marcada===l.marcada&&x.iniciada===l.iniciada&&x.obs===l.obs);});
+        magPatch({pontualidade:novo},"Registro removido.");
+      }})));
+  });
+  var pData=h("input",{type:"date",id:"pt-data",value:dateKey0()});
+  var pMar=h("input",{type:"time",id:"pt-mar"});
+  var pIni=h("input",{type:"time",id:"pt-ini"});
+  var pObs=h("input",{type:"text",id:"pt-obs",placeholder:"Ex.: sala trocada, atraso justificado"});
+  box.appendChild(h("div",{class:"mag-sec"},
+    h("h3",{text:"Pontualidade nas audiências"}),
+    lista,
+    h("div",{class:"filters",style:"margin-top:14px"},
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"pt-data",text:"Data"}),pData),
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"pt-mar",text:"Marcada"}),pMar),
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"pt-ini",text:"Iniciada"}),pIni),
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"pt-obs",text:"Observação"}),pObs)),
+    h("button",{class:"btn ghost sm",style:"margin-top:12px",type:"button",text:"Registrar",onclick:function(){
+      if(!pMar.value||!pIni.value){toast("Informe o horário marcado e o horário de início.");return;}
+      var novo=(m.pontualidade||[]).concat([{data:pData.value||dateKey0(),marcada:pMar.value,iniciada:pIni.value,obs:String(pObs.value||"").trim()}]);
+      magPatch({pontualidade:novo},"Pontualidade registrada.");
+    }})));
+
+  /* comentários */
+  var cms=(m.comentarios||[]).slice().sort(function(a,b){
+    return String(b.data||"").localeCompare(String(a.data||""))||((b._ts||0)-(a._ts||0));
+  });
+  var cxs=h("div",{});
+  if(!cms.length)cxs.appendChild(h("p",{class:"muted",text:"Nenhum comentário registrado ainda."}));
+  cms.forEach(function(c){
+    cxs.appendChild(h("div",{class:"msg"},
+      h("div",{class:"msg-h"},h("b",{text:c.autor||"—"}),h("span",{text:" · "+fmtData(c.data)}),
+        h("button",{class:"linkbtn",style:"margin-left:10px",type:"button",text:"remover",onclick:function(){
+          var novo=(m.comentarios||[]).filter(function(x){return x!==c&&!(x.texto===c.texto&&x.data===c.data&&x.autor===c.autor);});
+          magPatch({comentarios:novo},"Comentário removido.");
+        }})),
+      h("p",{text:c.texto||""})));
+  });
+  var cData=h("input",{type:"date",id:"cm-data",value:dateKey0()});
+  var cTxt=h("textarea",{id:"cm-txt",placeholder:"Conduta em audiência, postura com as partes, o que costuma cobrar…"});
+  box.appendChild(h("div",{class:"mag-sec"},
+    h("h3",{text:"Comentários"}),
+    cxs,
+    h("div",{class:"filters",style:"margin-top:14px"},
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{text:"Comentando como"}),h("input",{type:"text",value:S.perfil.nome||"",disabled:true})),
+      h("div",{class:"field",style:"margin-bottom:0"},h("label",{for:"cm-data",text:"Data"}),cData)),
+    h("div",{class:"field",style:"margin:12px 0 0"},h("label",{for:"cm-txt",text:"Comentário"}),cTxt),
+    h("button",{class:"btn ghost sm",style:"margin-top:12px",type:"button",text:"Comentar",onclick:function(){
+      var txt=String(cTxt.value||"").trim();
+      if(!txt){toast("Escreva o comentário.");return;}
+      var novo=(m.comentarios||[]).concat([{autor:S.perfil.nome||"",data:cData.value||dateKey0(),texto:txt,_ts:Date.now()}]);
+      magPatch({comentarios:novo},"Comentário registrado.");
+    }})));
+}
+
+/* ---------- cópia única do app antigo ---------- */
+function importarJuizes(){
+  if(!Store.lerJuizes){toast("Importação indisponível no modo demonstração.");return;}
+  confirmar("Importar do app antigo","Traz uma vez os perfis do Registro de Varas e Magistrados para o canal. Depois disso as duas bases seguem separadas: o que for registrado aqui não vai para lá.","Importar").then(function(ok){
+    if(!ok)return;
+    toast("Buscando os perfis…");
+    Store.lerJuizes().then(function(docs){
+      if(!docs.length){toast("O app antigo não tem perfis para trazer.");return;}
+      var existentes={};S.mag.forEach(function(m){existentes[m.id]=true;});
+      var novos=docs.filter(function(d){return !existentes[d.id];});
+      if(!novos.length){toast("Os perfis do app antigo já estão no canal.");return;}
+      return Store.importMagistrados(novos).then(function(n){
+        toast(n+" perfil(is) trazido(s) do app antigo.");
+      });
+    }).catch(function(e){
+      toast(e&&e.code==="permission-denied"?"Sem permissão para ler a base do app antigo.":(errMsg(e)||"Não foi possível importar."));
+    });
+  });
 }
 
 /* ====================== Inicialização ====================== */
