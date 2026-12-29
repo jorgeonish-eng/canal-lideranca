@@ -175,7 +175,31 @@ main{padding-top:24px;padding-bottom:72px}
 .mag-tend.atrasado{color:var(--brand-red-text);border-color:var(--brand-red-text);background:rgba(168,52,64,.08)}
 .mag-tend.indefinido{color:var(--text-secondary);border-color:var(--border-strong)}
 .mag-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.mag-head .mag-tend{margin-right:auto}
+.mag-head .mag-hon{margin-right:auto}
+.mag-pills{display:flex;gap:6px;flex-wrap:wrap}
+.mag-hon{font:700 12px var(--sans);border-radius:999px;padding:4px 12px;white-space:nowrap;border:1px solid}
+.mag-hon.sim{color:#fff;background:#0f7a43;border-color:#0f7a43}
+.mag-hon.nao{color:#fff;background:#a83440;border-color:#a83440}
+.mag-hon.varia{color:#3d2c00;background:#f2c14e;border-color:#f2c14e}
+.mag-hon.vazio{font-weight:500;color:var(--text-secondary);border:1px dashed var(--border-strong)}
+.ag-mag{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:12.5px;color:var(--text-secondary);margin:2px 0 4px}
+.ag-mag .linkbtn{font-size:12.5px;min-height:32px}
+.ag-mag-l{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
+.ag-quem{font-weight:700}
+.ag-hon{font-weight:600}.ag-hon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:currentColor}
+.ag-hon.sim{color:#0f7a43}.ag-hon.nao{color:var(--brand-red-text)}.ag-hon.varia{color:#9a6b00}
+.reg-aud{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 32px));max-height:80vh;overflow:auto;z-index:40;background:var(--surface-0);border:1px solid var(--border-strong);border-top:4px solid #a83440;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px 16px;animation:regIn .22s cubic-bezier(.2,.8,.2,1)}
+.reg-aud h2{font:600 16px var(--sans);margin:0}
+.reg-sub{font-size:12.5px;color:var(--text-secondary);margin:2px 0 10px}
+.reg-g{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.reg-g[hidden]{display:none}
+#rg-juiz{text-transform:uppercase}#rg-juiz::placeholder{text-transform:none}
+.reg-r{font:600 12px var(--sans);color:var(--text-secondary)}
+.reg-aud .chip{min-height:40px}
+.reg-aud textarea,.reg-aud input{width:100%;box-sizing:border-box}
+@keyframes regIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.reg-aud{animation:none}}
+.mag-tend.varia{color:var(--text-primary);border-color:var(--border-strong)}
 .mag-sec{border:1px solid var(--border-subtle);border-radius:14px;background:var(--surface-0);padding:16px 18px;margin-bottom:12px}
 .mag-sec h3{font:600 14px var(--sans);margin:0 0 12px}
 .mag-sec .field input[type=time]{width:100%;background:var(--surface-0);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:11px 12px}
@@ -830,6 +854,20 @@ var Demo=(function(){
     var w=null;
   })();
   var magD=[
+    {id:"mgx3",nome:"PEDRO DE EXEMPLO",trt:"TRT-2",forum:"Guarulhos",numero:12,
+     pericia:"antes",honorariosAta:"nao",guiasAlvara:"nao",
+     pontualidade:[{data:"2026-12-04",marcada:"09:00",iniciada:"09:40",obs:""},{data:"2026-12-11",marcada:"09:00",iniciada:"09:25",obs:""}],
+     comentarios:[{autor:"Exemplo",data:"2026-12-11",texto:"Objetivo, não insiste em acordo.",_ts:1797000000001}]},
+    {id:"mgx1",nome:"MARIA DE EXEMPLO",trt:"TRT-11",forum:"Manaus",numero:3,
+     pericia:"antes",honorariosAta:"nao",guiasAlvara:"sim",
+     pontualidade:[{data:"2026-12-01",marcada:"09:00",iniciada:"09:35",obs:""},{data:"2026-12-08",marcada:"09:00",iniciada:"09:28",obs:""},{data:"2026-12-15",marcada:"09:00",iniciada:"09:00",obs:""}],
+     registros:[{autor:"ex0",data:"2026-12-01",_ts:1,honorariosAta:"sim",pericia:"antes",guiasAlvara:"sim"},{autor:"ex1",data:"2026-12-08",_ts:2,honorariosAta:"nao",pericia:"antes",guiasAlvara:"sim"},{autor:"ex2",data:"2026-12-15",_ts:3,honorariosAta:"nao",pericia:"antes",guiasAlvara:"sim"}],
+     comentarios:[{autor:"Exemplo",data:"2026-12-15",texto:"Ouve as partes com calma e pergunta se há proposta antes de instruir.",_ts:1797000000000}]},
+    {id:"mgx2",nome:"JOÃO DE EXEMPLO",trt:"TRT-2",forum:"Guarulhos",numero:12,
+     pericia:"depois",honorariosAta:"sim",guiasAlvara:"varia",
+     pontualidade:[{data:"2026-12-03",marcada:"09:00",iniciada:"09:00",obs:""},{data:"2026-12-10",marcada:"09:00",iniciada:"09:05",obs:""}],
+     registros:[{autor:"ex0",data:"2026-12-01",_ts:1,honorariosAta:"sim",pericia:"depois",guiasAlvara:"varia"},{autor:"ex1",data:"2026-12-08",_ts:2,honorariosAta:"sim",pericia:"depois",guiasAlvara:"varia"}],
+     comentarios:[{autor:"Exemplo",data:"2026-12-15",texto:"Conciliador, costuma sugerir valor de acordo.",_ts:1797000000000}]},
     {id:"mg1",nome:"OLGA VISHNEVSKY FORTES",trt:"TRT-2",forum:"São Paulo (Zona Sul)",numero:7,
      pericia:"depois",honorariosAta:"nao",guiasAlvara:"sim",
      pontualidade:[{data:"2026-09-03",marcada:"09:10",iniciada:"10:22",obs:"atrasada"}],
@@ -855,6 +893,7 @@ var Demo=(function(){
     addMagistrado:function(d){var id=nid();magD.push(Object.assign({id:id},d));notify();return Promise.resolve(id);},
     updateMagistrado:function(id,patch){magD.forEach(function(x){if(x.id===id)Object.assign(x,patch);});notify();return Promise.resolve();},
     delMagistrado:function(id){magD=magD.filter(function(x){return x.id!==id;});notify();return Promise.resolve();},
+    importMagistrados:function(docs){docs.forEach(function(d){magD.push(Object.assign({},d));});notify();return Promise.resolve(docs.length);},
     updateAcordo:function(id,patch){acordos.forEach(function(a){if(a.id!==id)return;Object.keys(patch).forEach(function(k){var p=k.split("."),c=a;for(var i=0;i<p.length-1;i++){c[p[i]]=c[p[i]]||{};c=c[p[i]];}c[p[p.length-1]]=patch[k];});});notify();return Promise.resolve();},
     importAcordos:function(rows,semanas){acordos=acordos.filter(function(a){return semanas.indexOf(a.semana)<0;}).concat(rows);notify();return Promise.resolve(rows.length);},
     watchMetasCfg:function(ok){return sub(function(){ok(mtCfgD?JSON.parse(JSON.stringify(mtCfgD)):null);});},
@@ -896,7 +935,7 @@ var PERSONAS={
   lider:{uid:"u-ld",email:CFG.LIDERES[0],nome:"Liderança (exemplo)"},
   acordos:{uid:"u-ac",email:"acordos@exemplo.local",nome:"Gabriela (exemplo)"}
 };
-var S={mag:[],magLoaded:false,magErr:"",magSelId:null,magPend:false,magFil:{q:"",trt:"",tend:""},unsubMag:null,agVerCanc:false,mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
+var S={mag:[],magLoaded:false,magErr:"",magSelId:null,magPend:false,magFil:{q:"",trt:"",tend:"",hon:""},unsubMag:null,agVerCanc:false,mode:"demo",persona:"equipe",user:null,perfil:{},isLider:false,tab:"",pedidos:[],loaded:false,agenda:[],agLoaded:false,agErr:"",advNome:"",agSem:"",agFil:{formato:"",advs:[]},equipeLista:[],unsubAg:null,unsubEq:null,acordos:[],acLoaded:false,acErr:"",acSem:"",acFil:{est:"pend",q:"",trt:"",wa:"",em:""},acOpen:{},acPend:false,papel:"",unsubAc:null,reads:{},open:{},msgs:{},msgUnsub:{},anex:{},anexUnsub:{},reply:{},
   fil:{tipo:"",status:"abertos",urg:"",autor:"",q:""},filMeus:"todos",editId:null,draft:null,cards:{},unsub:null,err:"",
   per:{modo:"semana",ref:dateKey0(),ini:"",fim:""},relBar:null,listBox:null,statsBox:null,chipsBox:null,countBox:null,autorSel:null,autorSig:"",signupNome:"",draftT:null};
 
@@ -1837,6 +1876,7 @@ function startAgenda(){
     S.agenda=l;S.agLoaded=true;S.agErr="";
     if(!S.agSem||semanasAg().indexOf(S.agSem)<0)S.agSem=semPadrao();
     if(S.tab==="agenda")renderAgenda();
+    checarAudiencias();
   };
   var onErr=function(e){
     if(tok!==S.agTok)return;
@@ -2020,6 +2060,7 @@ function itemAgenda(a){
     a.processo?h("button",{class:"btn danger sm",type:"button",text:"Erro no processo",onclick:function(){erroNoProcesso(a);}}):null);
   var main=h("div",{class:"ag-main"},tags,
     h("div",{class:"ag-vara",text:a.vara||""}),
+    linhaVara(a),
     fusoDe(a).dif?h("div",{class:"ag-note",style:"--c:#b45309"},h("b",{text:"Fuso horário diferente de Brasília"}),
       fusoDe(a).reg+": "+fusoTxt(fusoDe(a))+". Horário da pauta ("+(a.hora||"")+") no local da vara; em Brasília: "+horaBsb(a.hora,fusoDe(a).dif)+"."):null,
     proc,
@@ -3595,8 +3636,10 @@ function varaResumo(m){
   if(!m.trt||!m.forum||m.numero===""||m.numero==null)return "Sem vara cadastrada";
   return [m.forum,ordinalVara(m.numero),m.trt].filter(Boolean).join(" · ");
 }
+var PONTINF={atrasa:"Atrasa",pontual:"Pontual",varia:"Atraso depende do juiz"};
 var MAG_OPC={
-  pericia:{titulo:"Perícia",opc:[["antes","Antes da instrução"],["depois","Após a instrução"],["","Não observado"]]},
+  pontInf:{titulo:"Pontualidade informada pela equipe",opc:[["atrasa","Atrasa"],["pontual","Pontual"],["varia","Depende do juiz"],["","Não observado"]]},
+  pericia:{titulo:"Perícia",opc:[["antes","Antes da instrução"],["depois","Após a instrução"],["varia","Depende do juiz"],["","Não observado"]]},
   honorariosAta:{titulo:"Honorários sucumbenciais em acordo, via ata",opc:[["sim","Autoriza"],["nao","Não autoriza"],["varia","Depende do caso"],["","Não observado"]]},
   guiasAlvara:{titulo:"Liberação de guias (FGTS e S.D.) por alvará em ata",opc:[["sim","Libera em ata"],["nao","Não libera em ata"],["varia","Depende do caso"],["","Não observado"]]}
 };
@@ -3613,24 +3656,46 @@ function minutosEntre(marcada,iniciada){
 }
 function classePont(dif){
   if(dif===null)return "indefinido";
-  if(dif<=0)return "adiantado";
+  if(dif<0)return "adiantado";
   if(dif<=10)return "pontual";
   return "atrasado";
 }
-var PONT_LABEL={adiantado:"Adiantado",pontual:"Pontual",atrasado:"Atrasado",indefinido:"Sem registros"};
-function tendenciaDe(m){
-  var logs=(m.pontualidade||[]).filter(function(l){return l.marcada&&l.iniciada;});
-  if(!logs.length)return "indefinido";
-  var c={adiantado:0,pontual:0,atrasado:0};
-  logs.forEach(function(l){c[classePont(minutosEntre(l.marcada,l.iniciada))]++;});
-  var melhor="indefinido",n=-1;
-  ["atrasado","pontual","adiantado"].forEach(function(k){if(c[k]>n){n=c[k];melhor=k;}});
+var PONT_LABEL={adiantado:"Adiantado",pontual:"Pontual",atrasado:"Atrasado",indefinido:"Sem registros",varia:"Atraso varia"};
+var HON={sim:"Autoriza honorários",nao:"Não autoriza honorários",varia:"Honorários: depende","":"Honorários: sem informação"};
+function honPill(m){var v=m.honorariosAta||"";return h("span",{class:"mag-hon "+(v||"vazio"),text:HON[v]});}
+/* Média das informações: vale a maioria dos registros; no empate, o mais recente. */
+function vencedor(votos){
+  var c={},melhor="",n=0;
+  votos.forEach(function(v){c[v]=(c[v]||0)+1;});
+  for(var i=votos.length-1;i>=0;i--)if(c[votos[i]]>n){n=c[votos[i]];melhor=votos[i];}
   return melhor;
+}
+function votosPont(m){
+  var logs=(m.pontualidade||[]).filter(function(l){return l.marcada&&l.iniciada;}).slice().sort(function(x,y){return String(x.data||"").localeCompare(String(y.data||""));});
+  var votos=logs.map(function(l){return classePont(minutosEntre(l.marcada,l.iniciada))==="atrasado"?"atrasa":"pontual";});
+  if(m.pontInf==="atrasa"||m.pontInf==="pontual")votos.unshift(m.pontInf);
+  return {votos:votos,logs:logs};
+}
+function tendenciaDe(m){
+  var v=votosPont(m);
+  if(!v.votos.length)return m.pontInf==="varia"?"varia":"indefinido";
+  if(vencedor(v.votos)==="atrasa")return "atrasado";
+  var cedo=v.logs.filter(function(l){return classePont(minutosEntre(l.marcada,l.iniciada))==="adiantado";}).length;
+  return cedo>v.votos.filter(function(x){return x==="pontual";}).length/2?"adiantado":"pontual";
+}
+function semVotos(registros,campo){
+  return (registros||[]).map(function(r){var o=Object.assign({},r);delete o[campo];return o;});
+}
+function resumoVotos(m,campo){
+  var votos=campo==="pontInf"?votosPont(m).votos:(m.registros||[]).map(function(r){return r[campo];}).filter(Boolean);
+  if(votos.length<2)return "";
+  var c={};votos.forEach(function(v){c[v]=(c[v]||0)+1;});
+  return votos.length+" informações: "+Object.keys(c).map(function(k){return c[k]+" × "+(campo==="pontInf"?PONTINF[k]:magOpcLabel(campo,k));}).join(", ")+". Vale a maioria; no empate, a mais recente.";
 }
 function magBusca(m,q){
   if(!q)return true;q=norm(q);
   var nomeTrt=(TRT_DATA[m.trt]&&TRT_DATA[m.trt].nome)||"";
-  return norm(m.nome).indexOf(q)>-1||norm(m.forum).indexOf(q)>-1||norm(m.trt).indexOf(q)>-1||
+  return norm((m.juizes||[]).join(" ")+" "+(m.comentarios||[]).map(function(c){return c.texto;}).join(" ")).indexOf(q)>-1||norm(m.nome).indexOf(q)>-1||norm(m.forum).indexOf(q)>-1||norm(m.trt).indexOf(q)>-1||
          norm(nomeTrt).indexOf(q)>-1||norm(String(m.numero)).indexOf(q)>-1;
 }
 function magSel(id,label,valor,opcoes,onchange,desab){
@@ -3669,6 +3734,8 @@ function startMagistrados(tok){
     S.mag=l;S.magLoaded=true;S.magErr="";
     if(S.magSelId&&!l.some(function(m){return m.id===S.magSelId;}))S.magSelId=null;
     if(S.tab==="varas")renderVarasSeguro();
+    if(S.tab==="agenda")renderAgenda();
+    checarAudiencias();
   },function(e){
     if(tok!==S.agTok)return;
     S.magLoaded=true;
@@ -3724,14 +3791,16 @@ function renderMagLista(box){
     magSel("mg-trt","TRT",F.trt,[["","Todos"]].concat(trtsOrdenados().filter(function(k){
       return S.mag.some(function(m){return m.trt===k;});
     }).map(function(k){return [k,k];})),function(){F.trt=this.value;renderMagContagem();}),
-    magSel("mg-tend","Pontualidade",F.tend,[["","Todas"],["atrasado","Atrasado"],["pontual","Pontual"],["adiantado","Adiantado"],["indefinido","Sem registros"]],function(){F.tend=this.value;renderMagContagem();})
+    magSel("mg-tend","Pontualidade",F.tend,[["","Todas"],["atrasado","Atrasado"],["pontual","Pontual"],["adiantado","Adiantado"],["varia","Varia"],["indefinido","Sem registros"]],function(){F.tend=this.value;renderMagContagem();}),
+    magSel("mg-hon","Honorários em ata",F.hon,[["","Todos"],["sim","Autoriza"],["nao","Não autoriza"],["varia","Depende"],["-","Sem informação"]],function(){F.hon=this.value;renderMagContagem();})
   );
   var tb=mkToolbar(h("div",{class:"ag-bar"},
     h("button",{class:"btn primary sm",type:"button",text:"Novo magistrado",onclick:novoMagistrado}),
+    h("button",{class:"btn ghost sm",type:"button",text:"Importar lista",onclick:importarLista}),
     S.isLider?h("button",{class:"btn ghost sm",type:"button",text:"Importar do app antigo",onclick:importarJuizes}):null,
     h("span",{class:"muted",text:S.mag.length+" perfil(is) cadastrado(s)"})));
   tb.body.appendChild(filtros);
-  tb.marca((F.q?1:0)+(F.trt?1:0)+(F.tend?1:0));
+  tb.marca((F.q?1:0)+(F.trt?1:0)+(F.tend?1:0)+(F.hon?1:0));
   box.appendChild(tb.el);
 
   if(!S.mag.length){
@@ -3751,8 +3820,16 @@ function magFiltrados(){
     if(!magBusca(m,F.q))return false;
     if(F.trt&&m.trt!==F.trt)return false;
     if(F.tend&&tendenciaDe(m)!==F.tend)return false;
+    if(F.hon&&(m.honorariosAta||"-")!==F.hon)return false;
     return true;
-  }).sort(function(a,b){return String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");});
+  }).sort(function(a,b){var sa=a.porVara&&!(a.juizes||[]).length,sb=b.porVara&&!(b.juizes||[]).length;
+    if(sa!==sb)return sa?1:-1;
+    return (sa?String(a.nome||""):magTitulo(a)).localeCompare(sa?String(b.nome||""):magTitulo(b),"pt-BR",{numeric:true});});
+}
+function magTitulo(m){
+  var l=(m.porVara?[]:[m.nome]).concat(m.juizes||[]).filter(Boolean);
+  l=l.filter(function(n,i){var k=norm(n);return !l.some(function(o,j){var q=norm(o);return j!==i&&(q.indexOf(k+" ")===0||(q===k&&j<i));});});
+  return l.length?l.join(" / ").toUpperCase():"GERAL DA VARA (SEM NOME)";
 }
 function renderMagContagem(){
   var cont=$("#mg-cont"),lista=$("#mg-lista");if(!lista)return;
@@ -3764,12 +3841,11 @@ function renderMagContagem(){
     var t=tendenciaDe(m);
     lista.appendChild(h("button",{class:"mag-card",type:"button",onclick:function(){S.magSelId=m.id;renderVaras();window.scrollTo(0,0);}},
       h("span",{class:"mag-top"},
-        h("span",{class:"mag-nome",text:m.nome||"(sem nome)"}),
-        h("span",{class:"mag-tend "+t,text:PONT_LABEL[t]})),
+        h("span",{class:"mag-nome",text:magTitulo(m)}),
+        h("span",{class:"mag-pills"},honPill(m),h("span",{class:"mag-tend "+t,text:PONT_LABEL[t]}))),
       h("span",{class:"mag-vara",text:varaResumo(m)}),
       h("span",{class:"mag-badges"},
         h("span",{class:"mag-b",text:"Perícia: "+magOpcLabel("pericia",m.pericia)}),
-        h("span",{class:"mag-b",text:"Honorários em ata: "+magOpcLabel("honorariosAta",m.honorariosAta)}),
         h("span",{class:"mag-b",text:"Guias em ata: "+magOpcLabel("guiasAlvara",m.guiasAlvara)}),
         (m.comentarios&&m.comentarios.length)?h("span",{class:"mag-b",text:m.comentarios.length+" comentário(s)"}):null)));
   });
@@ -3827,21 +3903,24 @@ function renderMagFicha(box){
   box.appendChild(h("div",{class:"mag-head"},
     h("button",{class:"btn ghost sm",type:"button",text:"‹ Voltar à lista",onclick:function(){S.magSelId=null;renderVaras();}}),
     h("span",{class:"mag-tend "+t,text:"Pontualidade: "+PONT_LABEL[t]}),
+    honPill(m),
     h("button",{class:"btn danger sm",type:"button",text:"Excluir perfil",onclick:function(){
-      confirmar("Excluir perfil","O perfil de "+(m.nome||"")+" sai do canal com tudo que foi registrado nele: pontualidade, comentários e observações. Não dá para desfazer.","Excluir").then(function(ok){
+      confirmar("Excluir perfil","O perfil de "+magTitulo(m)+" ("+varaResumo(m)+") sai do canal com tudo que foi registrado nele: pontualidade, comentários e observações. Não dá para desfazer.","Excluir").then(function(ok){
         if(!ok)return;
         Store.delMagistrado(m.id).then(function(){S.magSelId=null;toast("Perfil excluído.");renderVaras();})
           .catch(function(e){toast(errMsg(e)||"Não foi possível excluir.");});
       });
     }})));
 
-  var nome=h("input",{type:"text",id:"mg-nome",value:m.nome||"",placeholder:"NOME DO(A) MAGISTRADO(A)"});
+  var nome=h("input",{type:"text",id:"mg-nome",value:m.porVara?(m.juizes||[]).join(" / ").toUpperCase():m.nome||"",placeholder:"NOME DO(A) MAGISTRADO(A)"});
   box.appendChild(h("div",{class:"mag-sec"},
-    h("div",{class:"field",style:"margin-bottom:10px"},h("label",{for:"mg-nome",text:"Nome"}),nome),
+    h("div",{class:"field",style:"margin-bottom:10px"},h("label",{for:"mg-nome",text:"Nome do Magistrado(a)"}),nome),
+    h("p",{class:"hint",style:"margin:0 0 10px",text:m.porVara?"Informações da vara sem nome. Se souber de quem são, escreva o nome e salve.":(m.juizes&&m.juizes.length)?"Também nesta ficha: "+m.juizes.join(", ").toUpperCase():varaResumo(m)}),
     h("button",{class:"btn ghost sm",type:"button",text:"Salvar nome",onclick:function(){
       var n=String(nome.value||"").trim().toUpperCase();
       if(!n){toast("O nome não pode ficar vazio.");return;}
-      nome.value=n;magPatch({nome:n},"Nome salvo.");
+      nome.value=n;
+      magPatch({nome:n,porVara:false,juizes:[]},"Nome salvo.");
     }})));
 
   /* vara vinculada */
@@ -3868,14 +3947,15 @@ function renderMagFicha(box){
     }})));
 
   /* escolhas */
-  Object.keys(MAG_OPC).forEach(function(campo){
+  ["honorariosAta","pontInf","pericia","guiasAlvara"].forEach(function(campo){
     var def=MAG_OPC[campo],atual=m[campo]||"";
     var linha=h("div",{class:"chips",style:"margin-bottom:0"});
     def.opc.forEach(function(o){
       linha.appendChild(h("button",{class:"chip",type:"button","aria-pressed":atual===o[0]?"true":"false",text:o[1],
-        onclick:function(){var p={};p[campo]=o[0];magPatch(p,"Salvo.");}}));
+        onclick:function(){var p={};p[campo]=o[0];if(campo!=="pontInf")p.registros=semVotos(m.registros,campo);magPatch(p,"Salvo.");}}));
     });
-    box.appendChild(h("div",{class:"mag-sec"},h("h3",{text:def.titulo}),linha));
+    var res=resumoVotos(m,campo);
+    box.appendChild(h("div",{class:"mag-sec"},h("h3",{text:def.titulo}),linha,res?h("p",{class:"hint",style:"margin:10px 0 0",text:res}):null));
   });
 
   /* pontualidade */
@@ -3944,6 +4024,537 @@ function renderMagFicha(box){
     }})));
 }
 
+/* ---------- importação de lista: arquivo (Word, planilha, texto) ou mensagem colada ---------- */
+var MAG_COLS=["Nome","TRT","Comarca ou fórum","Vara","Perícia","Pontualidade","Honorários em ata","Guias em ata","Comentário"];
+var MAG_FORUNS=[[/barra funda|ruy barbosa/,"São Paulo (Fórum Ruy Barbosa)"],[/zona sul/,"São Paulo (Zona Sul)"],[/zona leste/,"São Paulo (Zona Leste)"]];
+var NOME_PAL="[A-ZÀ-Ý][A-Za-zÀ-ÿ'’]+";
+var NOME_RE=NOME_PAL+"(?:\\s+(?:de |da |do |dos |das |e )?"+NOME_PAL+")*";
+var NAO_E_NOME=/^(ju[ií]z|ju[ií]za|titular|auxiliar|substitut[oa]|cuidado|ter|qua|seg|qui|sex|uma|essa|essas|as|os|a|o|tanto|se|aten[cç])(\.|\s|$)/i;
+function magForumNoTexto(t,trt){
+  var n=norm(t),i;
+  for(i=0;i<MAG_FORUNS.length;i++)if(MAG_FORUNS[i][0].test(n))return MAG_FORUNS[i][1];
+  var achou="";
+  comarcasDe(trt||"TRT-2").forEach(function(c){
+    var x=norm(c.comarca);if(x.indexOf("sao paulo")===0)return;
+    if(c.comarca.length>achou.length&&new RegExp("(^|\\W)"+x+"($|\\W)").test(n))achou=c.comarca;
+  });
+  return achou;
+}
+function frases(t){return String(t||"").split(/[.;!\n]+/).map(function(f){return norm(f).trim();}).filter(Boolean);}
+function unico(l){var u=l.filter(function(x,i){return l.indexOf(x)===i;});return !u.length?"":u.length===1?u[0]:"varia";}
+function lerPericia(t){
+  var r=[];
+  frases(t).forEach(function(f){
+    if(/varia/.test(f))r.push("varia");
+    else if(/pericia[\w ]{0,20}antes|antes da instrucao/.test(f))r.push("antes");
+    else if(/instru(cao|i|em|ir)[\w ]{0,30}antes|antes da pericia|pericia[\w ]{0,20}(depois|apos)|(depois|apos) (da |a )?instrucao/.test(f))r.push("depois");
+  });
+  return unico(r);
+}
+function lerPontInf(t,soColuna){
+  var r=[];
+  frases(t).forEach(function(f){
+    if(!soColuna&&!/atras|pontual|no horario/.test(f))return;
+    if(/nao (costuma )?atras|dificilmente atras|pontual|no horario/.test(f))r.push("pontual");
+    else if(/atras/.test(f))r.push("atrasa");
+  });
+  return unico(r);
+}
+function lerSimNao(t,assunto){
+  var r=[];
+  frases(t).forEach(function(f){
+    if(!assunto.test(f))return;
+    if(/depende|varia|as vezes/.test(f))r.push("varia");
+    else if(/\bnao\b|\bnega|\bindefere|\brecusa|\bsem\b/.test(f))r.push("nao");
+    else if(/autoriza|aceita|permite|libera|inclui|homologa|defere|\bsim\b|expede/.test(f))r.push("sim");
+  });
+  return unico(r);
+}
+var RE_HON=/honorari/,RE_GUIA=/guias?\b|alvara|fgts|seguro.desemprego/;
+function nomesDe(t){
+  var l=[];
+  String(t||"").split("\n").forEach(function(linha){
+    var m=new RegExp("^(?:(?:Dra?\\.|Ju[ií]za?)\\s+)?("+NOME_RE+")\\s*(?:\\([^)]*\\))?\\s*[—–-]\\s").exec(linha.trim());
+    if(m&&!NAO_E_NOME.test(m[1])&&!/^[A-Z]{2,5}$/.test(m[1]))l.push(m[1]); /* siglas são assinatura de quem anotou */
+  });
+  var re=new RegExp("(?:Dra?\\.|[Jj]u[ií]za?|[Mm]agistrad[oa]|[Tt]itular)\\s+("+NOME_RE+")","g"),x;
+  while((x=re.exec(String(t||""))))if(!NAO_E_NOME.test(x[1])&&!/^(FB|Vara|VT)\b/.test(x[1]))l.push(x[1]);
+  return l;
+}
+function junta(a,b){
+  var r=(a||[]).slice();
+  (b||[]).forEach(function(n){if(!r.some(function(x){return norm(x)===norm(n);}))r.push(n);});
+  return r;
+}
+function magTrtDe(t){var n=(String(t||"").match(/\d+/)||[])[0];return n&&TRT_DATA["TRT-"+Number(n)]?"TRT-"+Number(n):"";}
+function magVaraDe(trt,forum,txt){
+  var total=forum?varasDe(trt,forum):0;
+  if(total===1)return "unica";
+  var d=(String(txt||"").match(/\d+/)||[])[0];
+  return total&&d&&Number(d)>=1&&Number(d)<=total?Number(d):"";
+}
+/* Mensagem colada: uma linha por vara ou juiz; um título só com o fórum vale para as linhas seguintes. */
+function lerMensagemMag(texto){
+  var trt="TRT-2",forumAtual="",itens=[],ult=null;
+  String(texto||"").split(/\r?\n/).forEach(function(bruta){
+    var linha=bruta.replace(/^\s*[-•*]\s*/,"").replace(/^\[[^\]]*\]\s*[^:]{0,40}:\s*/,"").trim();
+    if(!linha){ult=null;return;}
+    var mt=/trt\s*-?\s*(\d+)/i.exec(linha);if(mt&&magTrtDe(mt[1]))trt=magTrtDe(mt[1]);
+    var f=magForumNoTexto(linha,trt);
+    var mv=/(\d{1,2})\s*[ªaº°]?\.?\s*(?:vt\b|vara)/i.exec(linha)||/\bvara\s*(\d{1,2})/i.exec(linha);
+    var nomes=nomesDe(linha);
+    if(!mv&&!nomes.length){
+      if(f&&linha.length<60&&!/atras|pontual|honor|per[ií]cia|guia/i.test(linha)){forumAtual=f;ult=null;return;}
+      if(ult){ult.texto+="\n"+linha;return;}
+    }
+    if(!mv&&!nomes.length){itens.push({solta:linha});return;}
+    var forum=f||forumAtual;
+    ult={trt:trt,forum:forum,vara:mv?mv[1]:"",nomes:nomes,texto:linha};
+    itens.push(ult);
+  });
+  var res={entradas:[],soltas:[]};
+  itens.forEach(function(it){
+    if(it.solta){res.soltas.push(it.solta);return;}
+    var t=it.texto,num=magVaraDe(it.trt,it.forum,it.vara);
+    var nomes=[];it.nomes.forEach(function(x){nomes=junta(nomes,magDividirNome(x));});
+    (nomes.length?nomes:[""]).forEach(function(nome){
+      res.entradas.push({trt:it.forum?it.trt:"",forum:it.forum,numero:num,varaTxt:it.vara,nomes:nome?[nome]:[],porVara:!nome,
+        pericia:lerPericia(t.replace(/,/g,".")),pontInf:lerPontInf(t.replace(/,/g,"."),false),
+        honorariosAta:lerSimNao(t.replace(/,/g,"."),RE_HON),guiasAlvara:lerSimNao(t.replace(/,/g,"."),RE_GUIA),
+        comentarios:[t]});
+    });
+  });
+  return res;
+}
+function magColuna(t){
+  t=norm(t).trim();
+  if(/^(nome|magistrad|juiz|juiza)/.test(t))return "nome";
+  if(/^(trt|regiao|tribunal)/.test(t))return "trt";
+  if(/^(comarca|forum|cidade|municipio)/.test(t))return "forum";
+  if(/^vara/.test(t))return "numero";
+  if(/pericia|instrucao/.test(t))return "pericia";
+  if(/pontualidade|atraso/.test(t))return "pontInf";
+  if(/honorario/.test(t))return "honorariosAta";
+  if(/^(guia|alvara|liberacao)/.test(t))return "guiasAlvara";
+  if(/conducao|coment|observa|^obs/.test(t))return "obs";
+  return "";
+}
+function magOpcDe(campo,txt){
+  var t=norm(txt).trim();
+  if(!t||/^(-|—|nao observado)$/.test(t))return "";
+  if(campo==="pericia")return lerPericia(t)||(/^antes/.test(t)?"antes":/^(depois|apos)/.test(t)?"depois":/depende/.test(t)?"varia":"");
+  if(campo==="pontInf")return /depende|varia/.test(t)?"varia":lerPontInf(t,true)||(/^nao/.test(t)?"pontual":/^sim/.test(t)?"atrasa":"");
+  if(/depende|varia|as vezes/.test(t))return "varia";
+  if(/^nao/.test(t))return "nao";
+  if(/^(sim|autoriza|libera)/.test(t))return "sim";
+  return "";
+}
+/* Tabela (Word ou planilha): a primeira linha com "Vara" ou "Nome" é o cabeçalho. */
+function lerTabelaMag(rows,forumPadrao){
+  var hi=-1,map={},titulos=[];
+  for(var i=0;i<Math.min(rows.length,10)&&hi<0;i++){
+    var mp={};rows[i].forEach(function(c,j){var k=magColuna(c);if(k&&mp[k]===undefined)mp[k]=j;});
+    if(mp.nome!==undefined||(mp.numero!==undefined&&Object.keys(mp).length>1)){hi=i;map=mp;titulos=rows[i];}
+  }
+  if(hi<0)return null;
+  var out=[];
+  rows.slice(hi+1).forEach(function(r){
+    function v(k){var x=map[k]===undefined?"":String(r[map[k]]==null?"":r[map[k]]).trim();return /^[—–-]$/.test(x)?"":x;}
+    var nome=v("nome"),vt=v("numero");if(!nome&&!vt)return;
+    var trt=magTrtDe(v("trt"))||"TRT-2";
+    var forum=v("forum")?(magForumNoTexto(v("forum"),trt)||magComarcaDe(trt,v("forum"))):forumPadrao||"";
+    var num=magVaraDe(trt,forum,vt),com=[];
+    ["pericia","pontInf","honorariosAta","guiasAlvara","obs"].forEach(function(k){
+      var x=v(k);if(!x)return;
+      com.push(k==="obs"?x:String(titulos[map[k]]).trim()+": "+x);
+    });
+    if(!forum&&(v("forum")||vt))com.unshift("Vara informada: "+[v("trt"),v("forum"),vt].filter(Boolean).join(" / "));
+    var campos=["pericia","pontInf","honorariosAta","guiasAlvara","obs"],cel={};
+    campos.forEach(function(k){cel[k]=v(k);});
+    magSeparar(cel,nome).forEach(function(g){
+      var c=g.cel,com=[];
+      campos.forEach(function(k){if(c[k])com.push(k==="obs"?c[k]:String(titulos[map[k]]).trim()+": "+c[k]);});
+      if(!forum&&(v("forum")||vt))com.unshift("Vara informada: "+[v("trt"),v("forum"),vt].filter(Boolean).join(" / "));
+      var todo=campos.map(function(k){return c[k]||"";}).join("\n");
+      out.push({trt:forum?trt:"",forum:forum,numero:num,varaTxt:vt,porVara:!g.nome,nomes:g.nome?[g.nome]:[],
+        pericia:magOpcDe("pericia",c.pericia),pontInf:magOpcDe("pontInf",c.pontInf),
+        honorariosAta:magOpcDe("honorariosAta",c.honorariosAta)||lerSimNao(todo,RE_HON),
+        guiasAlvara:magOpcDe("guiasAlvara",c.guiasAlvara)||lerSimNao(todo,RE_GUIA),comentarios:com});
+    });
+  });
+  return out;
+}
+/* "Fulano e Beltrana" vira duas pessoas; sobrenome com "e" (Pereira e Silva) continua um nome só. */
+function magDividirNome(n){
+  var m=/^(\S+(?: \S+)+) e ([A-ZÀ-Ú]\S*(?: \S+)+)$/.exec(n);
+  return m?[m[1],m[2]]:[n];
+}
+function mesmoNome(a,b){a=norm(a);b=norm(b);return a===b||a.indexOf(b+" ")===0||b.indexOf(a+" ")===0;}
+/* Reparte as colunas de uma linha da tabela entre os magistrados citados; o que não é de ninguém fica com a vara. */
+function magSeparar(cel,nomeColuna){
+  if(nomeColuna)return nomeColuna.split("/").map(function(n){return {nome:n.trim(),cel:cel};});
+  var pessoas=[],linhas=[],outros=false;
+  function pessoa(n){
+    for(var i=0;i<pessoas.length;i++)if(mesmoNome(pessoas[i],n)){if(n.length>pessoas[i].length)pessoas[i]=n;return i;}
+    pessoas.push(n);return pessoas.length-1;
+  }
+  Object.keys(cel).forEach(function(k){
+    var atual=null;
+    String(cel[k]||"").split("\n").forEach(function(t){
+      t=t.trim();if(!t)return;
+      var nomes=[];nomesDe(t).forEach(function(n){nomes=nomes.concat(magDividirNome(n));});
+      var rotulado=/^[^—–]{2,60}\s[—–]\s/.test(t);
+      var dono=null;
+      if(nomes.length){dono=nomes.map(pessoa);atual=dono;}
+      else if(rotulado&&/^[^—–]*(ju[ií]z|auxiliar|titular|substitut|^ter\.|^qua\.)/i.test(t)){atual=[];dono=[];outros=true;}
+      else if(rotulado){atual=null;}
+      else dono=atual;
+      linhas.push({k:k,t:t,dono:dono});
+    });
+  });
+  var so=pessoas.length===1&&!outros;
+  var grupos=pessoas.map(function(n){return {nome:n,cel:{}};}),vara={nome:"",cel:{}};
+  function por(g,l){g.cel[l.k]=g.cel[l.k]?g.cel[l.k]+"\n"+l.t:l.t;}
+  linhas.forEach(function(l){
+    var d=l.dono&&l.dono.length?l.dono:so?[0]:null;
+    if(d)d.filter(function(x,i){return d.indexOf(x)===i;}).forEach(function(i){por(grupos[i],l);});
+    else por(vara,l);
+  });
+  if(Object.keys(vara.cel).length||!grupos.length)grupos.push(vara);
+  return grupos;
+}
+function magComarcaDe(trt,txt){
+  var t=norm(txt).trim();if(!t||!trt)return "";
+  var l=comarcasDe(trt).map(function(c){return c.comarca;});
+  var ig=l.filter(function(c){return norm(c)===t;});
+  if(ig.length)return ig[0];
+  var par=l.filter(function(c){var n=norm(c);return n.indexOf(t)>-1||t.indexOf(n)>-1;});
+  return par.length===1?par[0]:"";
+}
+/* Word: percorre o documento em ordem; um parágrafo com o nome do fórum vale para a tabela seguinte. */
+function lerDocxMag(ab){
+  var cfb=XLSX.CFB.read(new Uint8Array(ab),{type:"array"});
+  var f=XLSX.CFB.find(cfb,"/word/document.xml");
+  if(!f)throw new Error("Não consegui abrir o arquivo do Word.");
+  var xml=new DOMParser().parseFromString(new TextDecoder("utf-8").decode(new Uint8Array(f.content)),"application/xml");
+  var W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  function filhos(el,tag){return Array.prototype.filter.call(el.childNodes,function(n){return n.localName===tag;});}
+  function textoP(p){return Array.prototype.map.call(p.getElementsByTagNameNS(W,"*"),function(n){return n.localName==="t"?n.textContent:n.localName==="br"?"\n":n.localName==="tab"&&n.parentNode.localName==="r"?" ":"";}).join("");}
+  var body=xml.getElementsByTagNameNS(W,"body")[0],forum="",entradas=[],paragrafos=[],tabelas=0;
+  Array.prototype.forEach.call(body.childNodes,function(n){
+    if(n.localName==="p"){
+      var t=textoP(n).trim();if(!t)return;paragrafos.push(t);
+      var achados=MAG_FORUNS.filter(function(x){return x[0].test(norm(t));});
+      if(achados.length===1&&t.length<60)forum=achados[0][1];
+    }else if(n.localName==="tbl"){
+      var rows=filhos(n,"tr").map(function(tr){return filhos(tr,"tc").map(function(tc){return filhos(tc,"p").map(textoP).join("\n").trim();});});
+      var l=lerTabelaMag(rows,forum);
+      if(l){tabelas++;entradas=entradas.concat(l);}
+    }
+  });
+  if(!tabelas)return lerMensagemMag(paragrafos.join("\n"));
+  return {entradas:entradas,soltas:[]};
+}
+var MAG_NOMECAMPO={pericia:"Perícia",pontInf:"Pontualidade",honorariosAta:"Honorários",guiasAlvara:"Guias"};
+function magValor(campo,v){return campo==="pontInf"?(PONTINF[v]||"sem informação"):magOpcLabel(campo,v);}
+function magAchar(lista,e){
+  var nome=e.nomes[0]||"";
+  function temNome(m){return !m.porVara&&mesmoNome(m.nome,nome);}
+  if(e.forum&&e.numero!==""){
+    var c=lista.filter(function(m){return m.forum===e.forum&&String(m.numero)===String(e.numero);});
+    return (nome?c.filter(temNome)[0]:c.filter(function(m){return m.porVara;})[0])||null;
+  }
+  var p=nome?lista.filter(temNome):[];
+  return p.length===1?p[0]:null;
+}
+/* Decide o que é novo e o que só atualiza um perfil existente. Nada é apagado. */
+function planejarMag(entradas){
+  var lista=S.mag.map(function(m){return Object.assign({},m);}),novos=[],mudou={},avisos=[],iguais=0;
+  var agora=new Date().toISOString(),base="imp-"+Date.now().toString(36)+"-",quem=S.perfil.nome||"";
+  function com(t,i){return {autor:quem,data:dateKey0(),texto:t,_ts:Date.now()+i};}
+  entradas.forEach(function(e,n){
+    e.nomes=e.nomes.map(function(x){return x.toUpperCase();});
+    var m=magAchar(lista,e);
+    var rotulo=e.forum&&e.numero!==""?ordinalVara(e.numero)+" · "+e.forum.replace(/^São Paulo \((.*)\)$/,"$1"):(e.nomes[0]||e.varaTxt);
+    if(e.varaTxt&&e.numero==="")avisos.push((e.nomes[0]||e.varaTxt)+": vara ou fórum não reconhecido");
+    if(!m){
+      var doc={id:base+n,nome:(e.porVara&&e.numero!==""?rotulo:(e.nomes[0]||rotulo||"SEM NOME")).toUpperCase(),
+        porVara:!!(e.porVara&&e.numero!==""),juizes:[],
+        trt:e.trt,forum:e.forum,numero:e.numero,pericia:e.pericia,pontInf:e.pontInf,honorariosAta:e.honorariosAta,guiasAlvara:e.guiasAlvara,
+        pontualidade:[],comentarios:e.comentarios.map(com),criadoEm:agora,atualizadoEm:agora,criadoPor:quem};
+      novos.push(doc);lista.push(doc);return;
+    }
+    var p={},det=[];
+    ["honorariosAta","pontInf","pericia","guiasAlvara"].forEach(function(k){
+      if(e[k]&&e[k]!==(m[k]||"")){p[k]=e[k];det.push(MAG_NOMECAMPO[k]+": "+magValor(k,m[k]||"")+" → "+magValor(k,e[k]));if(k!=="pontInf")p.registros=semVotos(p.registros||m.registros,k);}
+    });
+    var ja=(m.comentarios||[]).map(function(c){return c.texto;});
+    var nv=e.comentarios.filter(function(t){return ja.indexOf(t)<0;});
+    if(nv.length){p.comentarios=(m.comentarios||[]).concat(nv.map(com));det.push("comentário novo");}
+    if(!det.length){iguais++;return;}
+    p.atualizadoEm=agora;
+    Object.assign(m,p);
+    if(m.id.indexOf(base)===0)return;
+    mudou[m.id]=mudou[m.id]||{nome:m.nome,patch:{},det:[]};
+    Object.assign(mudou[m.id].patch,p);mudou[m.id].det=mudou[m.id].det.concat(det);
+  });
+  return {novos:novos,mudancas:Object.keys(mudou).map(function(id){var x=mudou[id];x.id=id;return x;}),iguais:iguais,avisos:avisos};
+}
+function gravarPlanoMag(pl){
+  var chain=pl.novos.length?Store.importMagistrados(pl.novos):Promise.resolve();
+  pl.mudancas.forEach(function(u){chain=chain.then(function(){return Store.updateMagistrado(u.id,u.patch);});});
+  return chain;
+}
+function baixarModeloMag(){
+  var wb=XLSX.utils.book_new();
+  var ws=XLSX.utils.aoa_to_sheet([MAG_COLS]);
+  ws["!cols"]=[{wch:36},{wch:8},{wch:26},{wch:8},{wch:20},{wch:18},{wch:20},{wch:18},{wch:40}];
+  XLSX.utils.book_append_sheet(wb,ws,"Magistrados");
+  XLSX.writeFile(wb,"modelo-magistrados.xlsx");
+}
+function importarLista(){
+  if(typeof XLSX==="undefined"){toast("O leitor de planilhas não carregou. Recarregue a página.");return;}
+  var plano=null;
+  var st=h("div",{role:"status"});
+  var fileIn=h("input",{type:"file",id:"mg-file",accept:".docx,.xlsx,.xlsm,.xls,.ods,.csv,.txt",class:"vh"});
+  var msg=h("textarea",{id:"mg-msg",rows:"4",placeholder:"Ex.: 12ª VT Barra Funda, atrasa, não autoriza honorários em ata",oninput:function(){bLer.disabled=!this.value.trim();}});
+  var bOk=h("button",{class:"btn primary",type:"button",hidden:true,onclick:function(){
+    bOk.disabled=true;
+    gravarPlanoMag(plano).then(function(){fechaModal();toast(plano.novos.length+" incluído(s), "+plano.mudancas.length+" atualizado(s).");})
+      .catch(function(e){bOk.disabled=false;toast(e&&e.code==="permission-denied"?"Sem permissão para gravar. Confira as regras do Firestore.":(errMsg(e)||"Não foi possível importar."));});
+  }});
+  function linha(t){st.appendChild(h("p",{class:"hint",style:"margin:4px 0",text:t}));}
+  function mostrar(res){
+    plano=planejarMag(res.entradas);clear(st);
+    var tot=plano.novos.length+plano.mudancas.length;
+    st.appendChild(h("p",{style:"font-weight:600",text:!res.entradas.length?"Não encontrei vara nem juiz nesse conteúdo.":plano.novos.length+" novo(s), "+plano.mudancas.length+" atualização(ões), "+plano.iguais+" sem mudança."}));
+    plano.mudancas.slice(0,8).forEach(function(u){linha(u.nome+": "+u.det.join("; "));});
+    plano.novos.slice(0,6).forEach(function(d){linha("Novo: "+magTitulo(d)+(d.porVara?" · "+d.nome:"")+(d.honorariosAta?" · Honorários: "+magValor("honorariosAta",d.honorariosAta):"")+(d.pontInf?" · "+magValor("pontInf",d.pontInf):""));});
+    if(plano.novos.length>6)linha("e mais "+(plano.novos.length-6)+" novo(s).");
+    plano.avisos.slice(0,5).forEach(function(a){linha("Conferir "+a);});
+    res.soltas.slice(0,5).forEach(function(a){linha("Ficou de fora (sem vara ou nome): "+a);});
+    bOk.hidden=!tot;bOk.disabled=false;bOk.textContent="Salvar "+tot;
+  }
+  function erro(e){clear(st);bOk.hidden=true;st.appendChild(h("p",{class:"err-t",text:(e&&e.message)||"Arquivo inválido."}));}
+  var bLer=h("button",{class:"btn navy",type:"button",text:"Ler mensagem",disabled:true,onclick:function(){try{mostrar(lerMensagemMag(msg.value));}catch(e){erro(e);}}});
+  fileIn.addEventListener("change",function(){
+    var f=fileIn.files&&fileIn.files[0];if(!f)return;
+    var nome=f.name||"",rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var res;
+        if(/\.docx$/i.test(nome))res=lerDocxMag(rd.result);
+        else if(/\.txt$/i.test(nome))res=lerMensagemMag(textoDePlanilha(rd.result));
+        else{
+          var csv=/\.csv$/i.test(nome);
+          var wb=csv?XLSX.read(textoDePlanilha(rd.result),{type:"string",raw:true}):XLSX.read(rd.result,{type:"array"});
+          var l=lerTabelaMag(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""}),"");
+          if(!l)throw new Error("Não encontrei a coluna Nome ou Vara na planilha.");
+          res={entradas:l,soltas:[]};
+        }
+        mostrar(res);
+      }catch(e){erro(e);}
+      fileIn.value="";
+    };
+    rd.readAsArrayBuffer(f);
+  });
+  modal(h("div",{class:"modal"},
+    h("h2",{text:"Importar lista"}),
+    h("div",{class:"field"},h("label",{for:"mg-msg",text:"Cole a mensagem, uma vara ou juiz por linha"}),msg),
+    h("div",{class:"actions",style:"justify-content:flex-start;margin-bottom:10px"},bLer,
+      h("button",{class:"btn ghost",type:"button",text:"Escolher arquivo",onclick:function(){fileIn.click();}})),
+    h("p",{class:"hint",style:"margin:0 0 8px"},"Word, planilha ou texto. ",h("button",{class:"linkbtn",type:"button",text:"Baixar modelo",onclick:baixarModeloMag})),
+    fileIn,st,
+    h("div",{class:"actions",style:"margin-top:18px"},bOk,
+      h("button",{class:"btn ghost",type:"button",text:"Fechar",onclick:fechaModal}))));
+}
+
+/* ---------- dados da vara na agenda e registro no horário da audiência ---------- */
+function varaDaAud(a){
+  var t=String(a.vara||""),n=norm(t),trtN=trtDe(a),trt=TRT_DATA["TRT-"+trtN]?"TRT-"+trtN:"",forum="",numero="";
+  if(trt){
+    if(trtN===2&&/de sao paulo|barra funda|ruy barbosa/.test(n)){
+      forum=/zona sul/.test(n)?"São Paulo (Zona Sul)":/zona leste/.test(n)?"São Paulo (Zona Leste)":"São Paulo (Fórum Ruy Barbosa)";
+    }else{
+      var c=/(?:vara do trabalho|\bvt) (?:de|da|do) ([^\/(\-]+)/.exec(n);
+      if(c)forum=magComarcaDe(trt,c[1].trim());
+    }
+    var d=/^\s*0*(\d{1,3})\s*[ªaº°]/.exec(t);
+    if(forum)numero=magVaraDe(trt,forum,d?d[1]:"");
+  }
+  return {trt:forum&&numero!==""?trt:"",forum:numero!==""?forum:"",numero:numero};
+}
+function magsDaAud(a){
+  var v=varaDaAud(a),l;
+  if(v.numero!=="")l=S.mag.filter(function(m){return m.forum===v.forum&&String(m.numero)===String(v.numero);});
+  else l=S.mag.filter(function(m){return m.varaTexto&&m.varaTexto===norm(a.vara).trim();});
+  return l;
+}
+var PONT_CURTO={atrasado:"Costuma atrasar",pontual:"Pontual",adiantado:"Começa antes",varia:"Atraso varia"};
+var PER_CURTO={antes:"Perícia antes",depois:"Perícia depois",varia:"Perícia varia"};
+var HON_CURTO={sim:"Autoriza honorários",nao:"Não autoriza honorários",varia:"Honorários: depende"};
+function linhaVara(a){
+  if(!S.magLoaded||S.magErr||!a.vara)return null;
+  var box=h("div",{class:"ag-mag"});
+  var l=magsDaAud(a).sort(function(x,y){return (x.porVara?1:0)-(y.porVara?1:0)||magTitulo(x).localeCompare(magTitulo(y),"pt-BR");});
+  l.forEach(function(m){
+    var linha=h("div",{class:"ag-mag-l"}),t=tendenciaDe(m),n=0;
+    linha.appendChild(h("span",{class:"ag-quem",text:m.porVara&&!(m.juizes||[]).length?"Geral da vara":magTitulo(m)}));
+    if(HON_CURTO[m.honorariosAta]){linha.appendChild(h("span",{class:"ag-hon "+m.honorariosAta,text:HON_CURTO[m.honorariosAta]}));n++;}
+    [PONT_CURTO[t],PER_CURTO[m.pericia]].forEach(function(x){if(x){linha.appendChild(h("span",{text:x}));n++;}});
+    if(!n)linha.appendChild(h("span",{text:(m.comentarios||[]).length?"Há comentários":"Sem dados ainda"}));
+    linha.appendChild(h("button",{class:"linkbtn",type:"button",text:"ver","aria-label":"Ver ficha: "+magTitulo(m),onclick:function(){S.magSelId=m.id;go("varas");}}));
+    box.appendChild(linha);
+  });
+  if(!l.length)box.appendChild(h("span",{text:"Vara sem dados ainda"}));
+  if(!a.cancelada&&Date.now()>=inicioAud(a))box.appendChild(h("button",{class:"linkbtn",type:"button",text:respondida(a)?"registrar de novo":"registrar audiência",onclick:function(){abrirRegistro(a);}}));
+  return box;
+}
+function inicioAud(a){
+  var d=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(a.dia||"")),t=/^(\d{1,2}):(\d{2})/.exec(String(a.hora||""));
+  if(!d||!t)return Infinity;
+  return Date.UTC(+d[1],+d[2]-1,+d[3],+t[1],+t[2])-fusoDe(a).off*3600000;
+}
+function lerAvisos(){try{return JSON.parse(localStorage.getItem("pa-aud-avisos")||"{}")||{};}catch(e){return {};}}
+function gravarAviso(id,v){S.avisos=S.avisos||lerAvisos();S.avisos[id]=v;try{localStorage.setItem("pa-aud-avisos",JSON.stringify(S.avisos));}catch(e){}}
+function respondida(a){
+  return S.mag.some(function(m){
+    return (m.pontualidade||[]).concat(m.comentarios||[]).some(function(x){return x.aud===a.id;});
+  });
+}
+/* Só para quem faz a audiência, com a página aberta: do horário marcado até 12 horas depois. */
+function audPendente(){
+  if(!S.user||S.isLider||!S.advNome||S.papel==="acordos"||!S.magLoaded||S.magErr)return null;
+  S.avisos=S.avisos||lerAvisos();
+  var agora=Date.now();
+  return S.agenda.filter(function(a){
+    var i=inicioAud(a),v=S.avisos[a.id];
+    return !a.cancelada&&agora>=i&&agora-i<12*3600000&&v!=="nao"&&!(v>agora)&&!respondida(a);
+  }).sort(function(x,y){return inicioAud(x)-inicioAud(y);})[0]||null;
+}
+function fecharRegistro(){var el=$("#regAud");if(el&&el.parentNode)el.parentNode.removeChild(el);}
+function checarAudiencias(){
+  var el=$("#regAud");
+  if(el){if(!S.user)fecharRegistro();return;}
+  if($("#modalRoot").firstChild)return;
+  var a=audPendente();if(a)abrirRegistro(a);
+}
+function abrirRegistro(a){
+  fecharRegistro();
+  var sel={},card;
+  function grupo(rotulo,chave,opcoes,aoMudar,inicial){
+    var l=h("div",{class:"chips",role:"group","aria-label":rotulo,style:"margin:0"});
+    opcoes.forEach(function(o){
+      if(inicial&&inicial===o[0])sel[chave]=o[0];
+      l.appendChild(h("button",{class:"chip",type:"button","aria-pressed":inicial&&inicial===o[0]?"true":"false",text:o[1],onclick:function(){
+        var on=sel[chave]!==o[0];sel[chave]=on?o[0]:"";
+        Array.prototype.forEach.call(l.children,function(b){b.setAttribute("aria-pressed","false");});
+        if(on)this.setAttribute("aria-pressed","true");
+        if(aoMudar)aoMudar(sel[chave]);
+      }}));
+    });
+    var g=h("div",{class:"reg-g"},h("span",{class:"reg-r",text:rotulo}),l);
+    g.marcar=function(v){
+      sel[chave]=v||"";
+      opcoes.forEach(function(o,i){l.children[i].setAttribute("aria-pressed",v&&o[0]===v?"true":"false");});
+    };
+    return g;
+  }
+  var hIni=h("input",{type:"time",id:"rg-ini"});
+  var cIni=h("div",{class:"reg-g",hidden:true},h("label",{class:"reg-r",for:"rg-ini",text:"Começou às"}),hIni);
+  var com=h("textarea",{id:"rg-com",rows:"2",placeholder:"Comentário sobre a condução do(a) Magistrado(a)","aria-label":"Comentário sobre a condução do(a) Magistrado(a)"});
+  var daVara=magsDaAud(a);
+  var geral=daVara.filter(function(x){return x.porVara;})[0]||null;
+  function pessoaDe(n){return daVara.filter(function(x){return !x.porVara&&norm(x.nome)===norm(n);})[0]||null;}
+  function ultimoVoto(x){return (x.registros||[]).reduce(function(t,r){return Math.max(t,r.juiz?r._ts||0:0);},0);}
+  var juiz=h("input",{type:"text",id:"rg-juiz",list:"rg-juizes",maxlength:"80",autocomplete:"off",placeholder:"Nome do Magistrado(a)",oninput:function(){var i=this.selectionStart,f=this.selectionEnd;this.value=this.value.toUpperCase();try{this.setSelectionRange(i,f);}catch(e){}}});
+  /* quem foi informado por último vem primeiro */
+  var conhecidos=daVara.filter(function(x){return !x.porVara;}).sort(function(x,y){return ultimoVoto(y)-ultimoVoto(x);})
+    .map(function(x){return String(x.nome||"").toUpperCase();});
+  var CAMPOS=["honorariosAta","pericia","guiasAlvara"],grupos={};
+  function preencher(m){CAMPOS.forEach(function(k){grupos[k].marcar(m&&m[k]);});}
+  var cNome=h("div",{class:"reg-g",hidden:conhecidos.length>0},
+    h("label",{class:"reg-r",for:"rg-juiz",text:"Magistrado(a)"}),juiz,
+    h("datalist",{id:"rg-juizes"},conhecidos.map(function(n){return h("option",{value:n});})));
+  var confirma=null;
+  if(conhecidos.length){
+    var um=conhecidos.length===1;
+    var opNomes=conhecidos.slice(0,3).map(function(n){return [n,um?"Sim, "+n:n];}).concat([["outro",um?"Não, foi outro(a)":"Outro(a)"]]);
+    confirma=grupo(um?"Foi o(a) mesmo(a) Magistrado(a)?":"Qual Magistrado(a) conduziu?","quem",opNomes,function(v){
+      cNome.hidden=v!=="outro";
+      juiz.value=v&&v!=="outro"?v:"";
+      preencher(v&&v!=="outro"?pessoaDe(v):null);
+      if(v==="outro")juiz.focus();
+    });
+  }
+  var corpo=h("div",{},
+    confirma,cNome,
+    grupo("A audiência começou","pont",[["hora","No horário"],["atraso","Com atraso"]],function(v){
+      cIni.hidden=v!=="atraso";
+      if(v==="atraso"&&!hIni.value){var d=new Date(Date.now()+fusoDe(a).off*3600000);hIni.value=pad(d.getUTCHours())+":"+pad(d.getUTCMinutes());}
+    }),
+    cIni);
+  CAMPOS.forEach(function(k){
+    var r={honorariosAta:"Honorários em ata",pericia:"Perícia",guiasAlvara:"Guias em ata"}[k];
+    var o=k==="pericia"?[["antes","Antes"],["depois","Depois"],["varia","Depende"]]:[["sim",k==="guiasAlvara"?"Libera":"Autoriza"],["nao",k==="guiasAlvara"?"Não libera":"Não autoriza"],["varia","Depende"]];
+    corpo.appendChild(grupos[k]=grupo(r,k,o));
+  });
+  preencher(conhecidos.length===1?pessoaDe(conhecidos[0]):conhecidos.length?null:geral);
+  corpo.appendChild(com);
+  var bOk=h("button",{class:"btn primary",type:"button",text:"Salvar",onclick:function(){salvar();}});
+  function salvar(){
+    var texto=String(com.value||"").trim(),quem=S.perfil.nome||"",patch={},agora=new Date().toISOString();
+    var pont=sel.pont==="hora"?a.hora:sel.pont==="atraso"?hIni.value:"";
+    if(sel.pont==="atraso"&&!pont){toast("Informe a hora em que começou.");hIni.focus();return;}
+    var nj=String(juiz.value||"").replace(/\s+/g," ").trim().toUpperCase();
+    if(!pont&&!texto&&!nj&&!sel.honorariosAta&&!sel.pericia&&!sel.guiasAlvara){toast("Marque ao menos uma informação.");return;}
+    if(confirma&&!sel.quem){toast("Diga qual Magistrado(a) conduziu.");return;}
+    /* com nome, o perfil da pessoa; sem nome, o registro geral da vara */
+    var atual=nj?pessoaDe(nj):geral;
+    var logs=((atual&&atual.pontualidade)||[]).filter(function(x){return !(x.aud===a.id&&x.autor===quem&&pont);});
+    if(pont)patch.pontualidade=logs.concat([{data:a.dia,marcada:a.hora,iniciada:pont,obs:"",aud:a.id,autor:quem}]);
+    if(texto||(nj&&!pont))patch.comentarios=((atual&&atual.comentarios)||[]).concat([{autor:quem,data:a.dia,texto:texto||"Conduziu a audiência.",_ts:Date.now(),aud:a.id}]);
+    /* cada registro é um voto; o valor anterior da vara conta como o primeiro */
+    var antes=(atual&&atual.registros)||[];
+    var regs=antes.filter(function(r){return !(r.aud===a.id&&r.autor===quem);});
+    var novo={aud:a.id,autor:quem,data:a.dia,_ts:Date.now()},temVoto=false;
+    if(nj){novo.juiz=nj;temVoto=true;}
+    ["honorariosAta","pericia","guiasAlvara"].forEach(function(k){
+      if(!sel[k])return;
+      if(atual&&atual[k]&&!antes.some(function(r){return r[k];})){var base={autor:"",_ts:0};base[k]=atual[k];regs.unshift(base);}
+      novo[k]=sel[k];temVoto=true;
+    });
+    if(temVoto){
+      regs=regs.concat([novo]);patch.registros=regs;
+      ["honorariosAta","pericia","guiasAlvara"].forEach(function(k){
+        if(sel[k])patch[k]=vencedor(regs.map(function(r){return r[k];}).filter(Boolean));
+      });
+    }
+    patch.atualizadoEm=agora;
+    bOk.disabled=true;
+    var p;
+    if(atual)p=Store.updateMagistrado(atual.id,patch);
+    else{
+      var individual=!!nj;
+      var v=varaDaAud(a),curto=v.forum.replace(/^São Paulo \((.*)\)$/,"$1");
+      var doc={nome:(individual?nj:v.numero!==""?ordinalVara(v.numero)+" · "+curto:a.vara).toUpperCase(),porVara:!individual,juizes:[],trt:v.trt,forum:v.forum,numero:v.numero,
+        varaTexto:v.numero!==""?"":norm(a.vara).trim(),pericia:"",honorariosAta:"",guiasAlvara:"",pontInf:"",pontualidade:[],comentarios:[],criadoEm:agora,criadoPor:quem};
+      p=Store.addMagistrado(Object.assign(doc,patch));
+    }
+    p.then(function(){gravarAviso(a.id,"nao");fecharRegistro();toast("Registrado. Obrigado.");if(S.tab==="agenda")renderAgenda();})
+     .catch(function(e){bOk.disabled=false;toast(e&&e.code==="permission-denied"?"Sem permissão para gravar. Avise a liderança.":(errMsg(e)||"Não foi possível salvar."));});
+  }
+  card=h("div",{class:"reg-aud",id:"regAud",role:"dialog","aria-labelledby":"rg-t"},
+    h("h2",{id:"rg-t",text:"Audiência das "+(a.hora||"")+" · "+br(a.dia).slice(0,5)}),
+    h("p",{class:"reg-sub",text:(a.vara||"")+(a.reclamante?" · "+a.reclamante:"")}),
+    corpo,
+    h("div",{class:"actions",style:"margin-top:12px"},bOk,
+      h("button",{class:"btn ghost",type:"button",text:"Depois",onclick:function(){gravarAviso(a.id,Date.now()+15*60000);fecharRegistro();}}),
+      h("button",{class:"linkbtn",type:"button",text:"não perguntar",onclick:function(){gravarAviso(a.id,"nao");fecharRegistro();}})));
+  card.addEventListener("keydown",function(e){if(e.key==="Escape"){gravarAviso(a.id,Date.now()+15*60000);fecharRegistro();}});
+  document.body.appendChild(card);
+}
+
 /* ---------- cópia única do app antigo ---------- */
 function importarJuizes(){
   if(!Store.lerJuizes){toast("Importação indisponível no modo demonstração.");return;}
@@ -3966,6 +4577,8 @@ function importarJuizes(){
 
 /* ====================== Inicialização ====================== */
 function boot(){
+  setInterval(checarAudiencias,30000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checarAudiencias();});
   prepararLogoRelatorio();
   var temFb=typeof window.firebase!=="undefined"&&firebase.initializeApp&&firebase.firestore&&firebase.auth;
   if(temFb){
